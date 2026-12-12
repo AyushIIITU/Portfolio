@@ -71,11 +71,17 @@ export function Chatbot({ open }: { open: boolean }) {
     }
   };
 
-  // Let other parts of the page (like the hero button) open the chat
+  // Let other parts of the page (like the hero's ask box) open the chat,
+  // optionally with a question to send straight away.
+  const [pendingQuestion, setPendingQuestion] = useState<string | null>(null);
   useEffect(() => {
-    const openFromEvent = () => {
+    const openFromEvent = (event: Event) => {
       setIsOpen(true);
       sessionStorage.removeItem("chatbot-closed");
+      const question = (event as CustomEvent<{ question?: string }>).detail?.question;
+      if (question && question.trim()) {
+        setPendingQuestion(question.trim());
+      }
     };
     window.addEventListener("open-chatbot", openFromEvent);
     return () => window.removeEventListener("open-chatbot", openFromEvent);
@@ -152,13 +158,24 @@ export function Chatbot({ open }: { open: boolean }) {
         ...prev,
         {
           role: "assistant",
-          content: "Sorry, I encountered an error. Please try again.",
+          content:
+            "I couldn't answer just now. Try again in a minute, or email Ayush at ayush01122004@gmail.com.",
         },
       ]);
     } finally {
       setIsLoading(false);
     }
   };
+
+  // Send a question that arrived from elsewhere on the page
+  useEffect(() => {
+    if (pendingQuestion && !isLoading) {
+      const question = pendingQuestion;
+      setPendingQuestion(null);
+      handleSendMessage(question);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [pendingQuestion, isLoading]);
 
   // Handle Enter key press
   const handleKeyDown = (e: React.KeyboardEvent) => {
@@ -176,22 +193,25 @@ export function Chatbot({ open }: { open: boolean }) {
           <Button
             onClick={handleOpen}
             aria-label="Open the AI assistant"
-            className="h-12 rounded-full px-5 shadow-lg shadow-primary/25"
+            className="h-12 rounded-full px-5 shadow-lg"
           >
-            <Sparkles className="mr-2 h-5 w-5" /> Ask my AI
+            <Sparkles className="mr-2 h-4 w-4" /> Ask my assistant
           </Button>
         )}
       </div>
 
       {/* Chat window */}
       {isOpen && (
-        <Card className="fixed bottom-0 right-0 left-0 sm:bottom-4 sm:right-4 sm:left-auto w-full sm:w-[24rem] h-[100dvh] sm:h-[32rem] z-50 shadow-2xl flex flex-col sm:rounded-lg rounded-none">
-          <CardHeader className="p-3 flex flex-row items-center justify-between space-y-0 border-b">
+        <Card className="fixed bottom-0 right-0 left-0 sm:bottom-4 sm:right-4 sm:left-auto w-full sm:w-[24rem] h-[100dvh] sm:h-[34rem] z-50 shadow-2xl flex flex-col sm:rounded-2xl rounded-none gap-0 py-0 overflow-hidden">
+          <CardHeader className="px-4 py-3 flex flex-row items-center justify-between space-y-0 border-b">
             <CardTitle className="flex items-center gap-2 text-md font-medium">
-              <span className="flex h-7 w-7 items-center justify-center rounded-full bg-primary/10 text-primary">
+              <span className="flex h-7 w-7 items-center justify-center rounded-full bg-accent text-accent-foreground">
                 <Sparkles className="h-4 w-4" />
               </span>
-              Ask about Ayush
+              <span>
+                Ask about Ayush
+                <span className="block text-xs font-normal text-muted-foreground">Answers come from this site</span>
+              </span>
             </CardTitle>
             <Button
               variant="ghost"
@@ -203,8 +223,8 @@ export function Chatbot({ open }: { open: boolean }) {
             </Button>
           </CardHeader>
 
-          <ScrollArea className="flex-1 px-3">
-            <CardContent className="space-y-4">
+          <ScrollArea className="flex-1 min-h-0 px-1">
+            <CardContent className="space-y-4 px-3 py-4">
               {messages.map((message, index) => (
                 <div
                   key={index}
@@ -213,7 +233,7 @@ export function Chatbot({ open }: { open: boolean }) {
                   }`}
                 >
                   <div
-                    className={`max-w-[80%] rounded-lg px-3 py-2 text-sm leading-relaxed ${
+                    className={`max-w-[85%] rounded-2xl px-3.5 py-2.5 text-sm leading-relaxed ${
                       message.role === "user"
                         ? "bg-primary text-primary-foreground"
                         : "bg-muted"
@@ -232,7 +252,7 @@ export function Chatbot({ open }: { open: boolean }) {
                       key={suggestion}
                       type="button"
                       onClick={() => handleSendMessage(suggestion)}
-                      className="rounded-full border px-3 py-1 text-left text-xs text-muted-foreground transition-colors hover:border-primary hover:text-primary"
+                      className="rounded-full border px-3 py-1.5 text-left text-xs text-muted-foreground transition-colors hover:border-primary/50 hover:text-foreground"
                     >
                       {suggestion}
                     </button>
@@ -241,7 +261,7 @@ export function Chatbot({ open }: { open: boolean }) {
               )}
               {isLoading && (
                 <div className="flex justify-start">
-                  <div className="max-w-[80%] rounded-lg px-3 py-2 bg-muted">
+                  <div className="max-w-[85%] rounded-2xl px-3.5 py-2.5 bg-muted" aria-label="Thinking">
                     <Loader2 className="h-4 w-4 animate-spin" />
                   </div>
                 </div>
@@ -250,10 +270,11 @@ export function Chatbot({ open }: { open: boolean }) {
             </CardContent>
           </ScrollArea>
 
-          <CardFooter className="p-3 pt-0">
+          <CardFooter className="border-t p-3">
             <div className="flex w-full space-x-2">
               <Input
-                placeholder="Ask me anything about this portfolio..."
+                placeholder="Ask about projects, stack or experience"
+                aria-label="Your question"
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
                 onKeyDown={handleKeyDown}

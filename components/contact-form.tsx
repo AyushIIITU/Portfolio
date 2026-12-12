@@ -17,7 +17,6 @@ import { Input } from "./ui/input";
 import { Textarea } from "./ui/textarea";
 // import { useToast } from "@/hooks/use-toast";
 import { Send } from "lucide-react";
-import { motion } from "framer-motion";
 
 const formSchema = z.object({
   name: z.string().min(2, {
@@ -73,7 +72,7 @@ export function ContactForm() {
 
       setSubmitStatus({
         type: "success",
-        message: "Message sent successfully! I'll get back to you soon.",
+        message: "Thanks, your message is on its way. I'll reply by email.",
       });
       
       form.reset();
@@ -81,7 +80,7 @@ export function ContactForm() {
       console.error("Error submitting form:", error);
       setSubmitStatus({
         type: "error",
-        message: error instanceof Error ? error.message : "Failed to send message. Please try again.",
+        message: "Your message didn't send. Try again, or email me at ayush01122004@gmail.com.",
       });
     } finally {
       setIsSubmitting(false);
@@ -99,9 +98,8 @@ export function ContactForm() {
     <Form {...form}>
       <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
         {submitStatus.type && (
-          <motion.div
-            initial={{ opacity: 0, y: -10 }}
-            animate={{ opacity: 1, y: 0 }}
+          <div
+            role="status"
             className={`p-4 rounded-lg ${
               submitStatus.type === "success"
                 ? "bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200"
@@ -109,14 +107,10 @@ export function ContactForm() {
             }`}
           >
             {submitStatus.message}
-          </motion.div>
+          </div>
         )}
         <div className="grid gap-6 md:grid-cols-2">
-          <motion.div
-            initial={{ opacity: 0, x: -20 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.5 }}
-          >
+          <div>
             <FormField
               control={form.control}
               name="name"
@@ -130,12 +124,8 @@ export function ContactForm() {
                 </FormItem>
               )}
             />
-          </motion.div>
-          <motion.div
-            initial={{ opacity: 0, x: 20 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.5, delay: 0.1 }}
-          >
+          </div>
+          <div>
             <FormField
               control={form.control}
               name="email"
@@ -149,13 +139,9 @@ export function ContactForm() {
                 </FormItem>
               )}
             />
-          </motion.div>
+          </div>
         </div>
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.2 }}
-        >
+        <div>
           <FormField
             control={form.control}
             name="subject"
@@ -169,12 +155,8 @@ export function ContactForm() {
               </FormItem>
             )}
           />
-        </motion.div>
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.3 }}
-        >
+        </div>
+        <div>
           <FormField
             control={form.control}
             name="message"
@@ -183,7 +165,7 @@ export function ContactForm() {
                 <FormLabel>Message</FormLabel>
                 <FormControl>
                   <Textarea
-                    placeholder="Your message here..."
+                    placeholder="What would you like to talk about?"
                     className="min-h-32"
                     {...field}
                   />
@@ -192,24 +174,18 @@ export function ContactForm() {
               </FormItem>
             )}
           />
-        </motion.div>
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.4 }}
-          whileHover={{ scale: 1.02 }}
-          whileTap={{ scale: 0.98 }}
-        >
+        </div>
+        <div>
           <Button type="submit" disabled={isSubmitting} className="w-full">
             {isSubmitting ? (
-              <>Sending...</>
+              <>Sending…</>
             ) : (
               <>
-                <Send className="mr-2 h-4 w-4" /> Send Message
+                <Send className="mr-2 h-4 w-4" /> Send message
               </>
             )}
           </Button>
-        </motion.div>
+        </div>
       </form>
     </Form>
   );

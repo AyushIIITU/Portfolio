@@ -1,5 +1,7 @@
 "use client";
 
+import { Suspense } from "react";
+import { MotionConfig } from "framer-motion";
 import { AboutSection } from "@/components/about-section";
 import { ContactSection } from "@/components/contact-section";
 import { ExperienceSection } from "@/components/experience-section";
@@ -10,29 +12,30 @@ import { ProjectsSection } from "@/components/projects-section";
 import { SkillsSection } from "@/components/skills-section";
 import { ThemeProvider } from "@/components/theme-provider";
 import { Chatbot } from "@/components/chatbot";
-import { Suspense } from 'react';
-import ChatbotWrapper from '@/components/ChatbotWrapper';
+import ChatbotWrapper from "@/components/ChatbotWrapper";
 
 export default function Home() {
   return (
-    <ThemeProvider attribute="class">
-      <div className="flex flex-col items-stretch min-h-screen py-2 w-full">
-        <Navbar />
-        <div className="flex items-center flex-col justify-center">
-        <HeroSection />
-        <AboutSection />
-        <ExperienceSection />
-        <ProjectsSection />
-        <SkillsSection />
-        <ContactSection />
+    <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
+      <MotionConfig reducedMotion="user">
+        <div className="flex min-h-screen w-full flex-col">
+          <Navbar />
+          <main className="flex-1">
+            <HeroSection />
+            <ProjectsSection />
+            <ExperienceSection />
+            <AboutSection />
+            <SkillsSection />
+            <ContactSection />
+          </main>
+          <Footer />
+          <Suspense fallback={null}>
+            <ChatbotWrapper>
+              {(chatOpen: boolean) => <Chatbot open={chatOpen} />}
+            </ChatbotWrapper>
+          </Suspense>
         </div>
-        <Footer />
-        <Suspense fallback={<div>Loading Chatbot...</div>}>
-          <ChatbotWrapper>
-            {(chatOpen:boolean) => <Chatbot open={chatOpen} />}
-          </ChatbotWrapper>
-        </Suspense>
-      </div>
+      </MotionConfig>
     </ThemeProvider>
   );
 }
