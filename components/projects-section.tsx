@@ -156,7 +156,7 @@ export function ProjectsSection() {
                 className="grid gap-8 sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3"
               >
                 {filteredProjects.map((project) => (
-                  <motion.div key={project.id} variants={itemVariants}>
+                  <motion.div key={project.id} variants={itemVariants} className="h-full">
                     <ProjectCard project={project} />
                   </motion.div>
                 ))}
@@ -171,7 +171,7 @@ export function ProjectsSection() {
                 className="grid gap-8 sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3"
               >
                 {filteredProjects.map((project) => (
-                  <motion.div key={project.id} variants={itemVariants}>
+                  <motion.div key={project.id} variants={itemVariants} className="h-full">
                     <ProjectCard project={project} />
                   </motion.div>
                 ))}
@@ -186,7 +186,7 @@ export function ProjectsSection() {
                 className="grid gap-8 sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3"
               >
                 {filteredProjects.map((project) => (
-                  <motion.div key={project.id} variants={itemVariants}>
+                  <motion.div key={project.id} variants={itemVariants} className="h-full">
                     <ProjectCard project={project} />
                   </motion.div>
                 ))}
@@ -201,7 +201,7 @@ export function ProjectsSection() {
                 className="grid gap-8 sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3"
               >
                 {filteredProjects.map((project) => (
-                  <motion.div key={project.id} variants={itemVariants}>
+                  <motion.div key={project.id} variants={itemVariants} className="h-full">
                     <ProjectCard project={project} />
                   </motion.div>
                 ))}
@@ -216,7 +216,7 @@ export function ProjectsSection() {
                 className="grid gap-8 sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3"
               >
                 {filteredProjects.map((project) => (
-                  <motion.div key={project.id} variants={itemVariants}>
+                  <motion.div key={project.id} variants={itemVariants} className="h-full">
                     <ProjectCard project={project} />
                   </motion.div>
                 ))}
@@ -249,8 +249,9 @@ function ProjectCard({ project }: { project: Project }) {
       ref={cardRef}
       whileHover={{ y: -5 }}
       transition={{ type: "spring", stiffness: 300 }}
+      className="h-full"
     >
-      <Card className="overflow-hidden transition-all hover:shadow-lg">
+      <Card className="flex h-full flex-col overflow-hidden transition-all hover:border-primary/50 hover:shadow-lg hover:shadow-primary/10">
         <div className="relative h-48 w-full overflow-hidden">
           <Image
             src={project.image}
@@ -277,7 +278,7 @@ function ProjectCard({ project }: { project: Project }) {
             ))}
           </div>
         </CardContent>
-        <CardFooter className="flex justify-between">
+        <CardFooter className="mt-auto flex justify-between">
           <Button variant="outline" size="sm" asChild>
             <a href={project.githubUrl} target="_blank" rel="noopener noreferrer">
               <Github className="mr-2 h-4 w-4" /> Code

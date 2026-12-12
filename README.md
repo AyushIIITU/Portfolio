@@ -1,6 +1,6 @@
-# ⚡️ Developer Portfolio
+# ⚡️ Ayush · AI Engineer Portfolio
 
-A modern, responsive personal portfolio website built with **Next.js** and **TypeScript**. This project showcases my skills, projects, and professional experience, featuring a clean UI and seamless navigation.
+My personal portfolio, built with **Next.js** and **TypeScript**, with a RAG chatbot that answers questions about my work.
 
 🚀 **Live Demo:** [https://portfolio-ayushiiitus-projects.vercel.app](https://portfolio-ayushiiitus-projects.vercel.app)
 
@@ -43,7 +43,7 @@ Ensure you have **Node.js** (v18 or higher) installed.
 1.  **Clone the repository:**
 
     ```bash
-    git clone [https://github.com/AyushIIITU/Portfolio.git](https://github.com/AyushIIITU/Portfolio.git)
+    git clone https://github.com/AyushIIITU/Portfolio.git
     cd Portfolio
     ```
 
@@ -58,12 +58,13 @@ Ensure you have **Node.js** (v18 or higher) installed.
     ```
 
 3.  **Set up Environment Variables:**
-    Create a `.env.local` file in the root directory and add any necessary secrets (e.g., for the contact form service).
+    Copy `.env.example` to `.env.local` and fill in what you use. For the site chatbot, one free key is enough:
 
     ```env
-    # Example variables
-    NEXT_PUBLIC_API_URL=http://localhost:3000
+    OPENROUTER_API_KEY=your-free-key   # from https://openrouter.ai/keys
     ```
+
+    See [Chatbot setup](#-chatbot-setup) below for the other options.
 
 4.  **Run the development server:**
 
@@ -72,7 +73,24 @@ Ensure you have **Node.js** (v18 or higher) installed.
     ```
 
 5.  **Open the app:**
-    Visit [http://localhost:3000](https://www.google.com/search?q=http://localhost:3000) in your browser.
+    Visit [http://localhost:3000](http://localhost:3000) in your browser.
+
+## 🤖 Chatbot setup
+
+The "Ask my AI" assistant is a RAG chatbot: it searches the site's content in a FAISS index (`app/api/faiss_index`) with Hugging Face embeddings, then asks an LLM to answer from what it found.
+
+| Variable | Needed? | What it does |
+|---|---|---|
+| `OPENROUTER_API_KEY` | Yes (or Perplexity) | Free key from [openrouter.ai/keys](https://openrouter.ai/keys). Uses OpenRouter's free models. |
+| `OPENROUTER_MODEL` | No | Defaults to `openrouter/free`, which picks a free model for each request. Set a model id ending in `:free` to pin one. |
+| `PERPLEXITY_API_KEY` | No | Used as a fallback if OpenRouter fails or isn't set. |
+| `HUGGINGFACE_API_KEY` | No | Free token for the embeddings. Works without it, with lower rate limits. |
+
+On OpenRouter's free tier, free models allow about 50 requests a day without credits, and free models can be slower or briefly unavailable. The chatbot falls back to Perplexity when that key is set.
+
+**On Vercel:** open the project, go to **Settings → Environment Variables**, add `OPENROUTER_API_KEY` for Production (and Preview if you like), then redeploy.
+
+**After changing the site's text:** run `npm run scrape` to rebuild the FAISS index so the chatbot answers from the new content, and commit the updated `app/api/faiss_index`.
 
 ## 🤝 Contributing
 

@@ -16,9 +16,9 @@ function ChatbotWrapper({ children }: { children: (chatOpen: boolean) => React.R
     if (openParam !== null) {
       setChatOpen(openParam === 'true');
     } else {
-      // Default behavior: close on mobile, open on desktop
-      const isMobile = window.innerWidth < 640;
-      setChatOpen(!isMobile);
+      // Start closed so the chat doesn't cover the page; visitors open it
+      // from the "Ask my AI" button or with ?open=true in the URL.
+      setChatOpen(false);
     }
   }, [searchParams]);
 
