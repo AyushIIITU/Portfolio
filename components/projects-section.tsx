@@ -13,9 +13,9 @@ const projects: Project[] = [
   {
     id: 7,
     title: "AI Portfolio Chatbot (RAG)",
-    description: "A retrieval-augmented chatbot built into this site that answers questions about my work. It embeds the portfolio's content with HuggingFace sentence-transformers, searches it with FAISS through LangChain, and generates answers with Perplexity's Sonar model from a Next.js API route.",
+    description: "A retrieval-augmented chatbot built into this site that answers questions about my work. It embeds the portfolio's content with HuggingFace sentence-transformers, searches it with FAISS through LangChain, and generates answers through OpenRouter's free models (with Perplexity as a fallback) from a Next.js API route.",
     image: "/coustomChatbot.png",
-    tags: ["LangChain", "RAG", "FAISS", "HuggingFace", "Perplexity API", "Next.js"],
+    tags: ["LangChain", "RAG", "FAISS", "HuggingFace", "OpenRouter", "Next.js"],
     liveUrl: "https://portfolio-ayushiiitus-projects.vercel.app/?open=true",
     liveLabel: "Try It",
     githubUrl: "https://github.com/AyushIIITU/Portfolio-ChatBot",
