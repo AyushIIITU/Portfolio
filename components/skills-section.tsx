@@ -2,58 +2,58 @@
 
 import { useRef } from "react";
 import { Card, CardContent } from "./ui/card";
-import { 
-  Code, 
-  Database, 
-  Globe, 
-  Layout, 
-  Server, 
-  Smartphone, 
-  Terminal, 
-  TestTube 
+import {
+  Brain,
+  Code,
+  Database,
+  Eye,
+  Layout,
+  Server,
+  Smartphone,
+  Terminal,
 } from "lucide-react";
 import { motion, useInView } from "framer-motion";
 
 const skillCategories = [
   {
-    name: "Frontend",
-    icon: <Layout className="h-8 w-8 text-primary" />,
-    skills: ["HTML5", "CSS3", "JavaScript", "TypeScript", "React", "Next.js", "Tailwind CSS", "Material UI", "Redux"]
+    name: "AI & LLMs",
+    icon: <Brain className="h-8 w-8 text-primary" />,
+    skills: ["LangChain", "LangGraph", "RAG", "Multi-agent systems", "FAISS", "OpenAI", "Gemini", "Ollama"]
+  },
+  {
+    name: "ML & Vision",
+    icon: <Eye className="h-8 w-8 text-primary" />,
+    skills: ["YOLO", "TensorFlow", "BERT", "HuggingFace"]
   },
   {
     name: "Backend",
     icon: <Server className="h-8 w-8 text-primary" />,
-    skills: ["Node.js", "Express", "NestJS", "Python", "GraphQL", "REST API","Go Lang"]
+    skills: ["Python", "FastAPI", "Node.js", "Express", "REST APIs", "WebSockets"]
+  },
+  {
+    name: "Frontend",
+    icon: <Layout className="h-8 w-8 text-primary" />,
+    skills: ["React", "Next.js", "TypeScript", "Tailwind CSS", "Material UI", "Redux"]
   },
   {
     name: "Database",
     icon: <Database className="h-8 w-8 text-primary" />,
-    skills: ["MongoDB", "PostgreSQL", "MySQL", "Redis"]
+    skills: ["MongoDB", "PostgreSQL", "MySQL", "SQLite"]
   },
   {
-    name: "DevOps",
+    name: "DevOps & Cloud",
     icon: <Terminal className="h-8 w-8 text-primary" />,
-    skills: ["Git", "GitHub Actions", "Docker",  "AWS", "Vercel"]
+    skills: ["Git", "GitHub Actions", "Docker", "AWS", "Vercel"]
   },
   {
     name: "Mobile",
     icon: <Smartphone className="h-8 w-8 text-primary" />,
-    skills: ["React Native", "Expo", "Android", "iOS"]
-  },
-  {
-    name: "Testing",
-    icon: <TestTube className="h-8 w-8 text-primary" />,
-    skills: ["Jest", "React Testing Library"]
+    skills: ["React Native", "Expo", "Flutter"]
   },
   {
     name: "Languages",
     icon: <Code className="h-8 w-8 text-primary" />,
-    skills: ["JavaScript", "TypeScript", "Python", "C++", "Go Lang"]
-  },
-  {
-    name: "Other",
-    icon: <Globe className="h-8 w-8 text-primary" />,
-    skills: ["UI/UX Design", "Performance Optimization", "WebSockets", "WebRTC"]
+    skills: ["Python", "JavaScript", "TypeScript", "C++", "Go"]
   }
 ];
 
