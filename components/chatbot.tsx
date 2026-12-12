@@ -11,7 +11,7 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { ScrollArea } from "@/components/ui/scroll-area";
-import { Loader2, Send, X, Sparkles } from "lucide-react";
+import { Loader2, ArrowUp, X } from "lucide-react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 type Message = {
@@ -85,6 +85,17 @@ export function Chatbot({ open }: { open: boolean }) {
     };
     window.addEventListener("open-chatbot", openFromEvent);
     return () => window.removeEventListener("open-chatbot", openFromEvent);
+  }, []);
+
+  // Hide the floating launcher while the hero's own ask box is on screen,
+  // so the two never overlap.
+  const [heroAskVisible, setHeroAskVisible] = useState(false);
+  useEffect(() => {
+    const target = document.getElementById("hero-ask");
+    if (!target || typeof IntersectionObserver === "undefined") return;
+    const observer = new IntersectionObserver(([entry]) => setHeroAskVisible(entry.isIntersecting));
+    observer.observe(target);
+    return () => observer.disconnect();
   }, []);
 
   // Function to scroll to the bottom of the messages
@@ -189,33 +200,30 @@ export function Chatbot({ open }: { open: boolean }) {
     <>
       {/* Floating chat button */}
       <div className="fixed bottom-4 right-4 z-50">
-        {!isOpen && (
+        {!isOpen && !heroAskVisible && (
           <Button
             onClick={handleOpen}
             aria-label="Open the AI assistant"
-            className="h-12 rounded-full px-5 shadow-lg"
+            size="lg"
+            className="gap-3 pl-5 shadow-[0_8px_30px_-12px_rgb(0_0_0/0.45)]"
           >
-            <Sparkles className="mr-2 h-4 w-4" /> Ask my assistant
+            <span aria-hidden="true" className="h-2.5 w-2.5 rounded-full bg-primary" />
+            Ask my assistant
           </Button>
         )}
       </div>
 
       {/* Chat window */}
       {isOpen && (
-        <Card className="fixed bottom-0 right-0 left-0 sm:bottom-4 sm:right-4 sm:left-auto w-full sm:w-[24rem] h-[100dvh] sm:h-[34rem] z-50 shadow-2xl flex flex-col sm:rounded-2xl rounded-none gap-0 py-0 overflow-hidden">
-          <CardHeader className="px-4 py-3 flex flex-row items-center justify-between space-y-0 border-b">
-            <CardTitle className="flex items-center gap-2 text-md font-medium">
-              <span className="flex h-7 w-7 items-center justify-center rounded-full bg-accent text-accent-foreground">
-                <Sparkles className="h-4 w-4" />
-              </span>
-              <span>
-                Ask about Ayush
-                <span className="block text-xs font-normal text-muted-foreground">Answers come from this site</span>
-              </span>
+        <Card className="fixed bottom-0 right-0 left-0 sm:bottom-4 sm:right-4 sm:left-auto w-full sm:w-[24rem] h-[100dvh] sm:h-[34rem] z-50 border-0 bg-background shadow-[0_24px_70px_-20px_rgb(0_0_0/0.45)] flex flex-col sm:rounded-[1.5rem] rounded-none gap-0 py-0 overflow-hidden">
+          <CardHeader className="px-5 py-4 flex flex-row items-center justify-between space-y-0 bg-foreground text-background">
+            <CardTitle className="font-normal">
+              <span className="display block text-xl font-semibold">Ask about Ayush</span>
+              <span className="block text-sm text-background/65">Answers come from this site</span>
             </CardTitle>
             <Button
               variant="ghost"
-              className="h-8 w-8 p-0 rounded-full"
+              className="h-10 w-10 p-0 text-background hover:bg-background/10 hover:text-background"
               onClick={handleClose}
               aria-label="Close the AI assistant"
             >
@@ -233,9 +241,9 @@ export function Chatbot({ open }: { open: boolean }) {
                   }`}
                 >
                   <div
-                    className={`max-w-[85%] rounded-2xl px-3.5 py-2.5 text-sm leading-relaxed ${
+                    className={`max-w-[85%] rounded-[1.125rem] px-4 py-2.5 text-[15px] leading-relaxed ${
                       message.role === "user"
-                        ? "bg-primary text-primary-foreground"
+                        ? "bg-foreground text-background"
                         : "bg-muted"
                     }`}
                   >
@@ -252,7 +260,7 @@ export function Chatbot({ open }: { open: boolean }) {
                       key={suggestion}
                       type="button"
                       onClick={() => handleSendMessage(suggestion)}
-                      className="rounded-full border px-3 py-1.5 text-left text-xs text-muted-foreground transition-colors hover:border-primary/50 hover:text-foreground"
+                      className="rounded-full border border-foreground/20 px-3.5 py-2 text-left text-sm text-muted-foreground transition-colors duration-150 hover:border-foreground hover:text-foreground"
                     >
                       {suggestion}
                     </button>
@@ -261,7 +269,7 @@ export function Chatbot({ open }: { open: boolean }) {
               )}
               {isLoading && (
                 <div className="flex justify-start">
-                  <div className="max-w-[85%] rounded-2xl px-3.5 py-2.5 bg-muted" aria-label="Thinking">
+                  <div className="max-w-[85%] rounded-[1.125rem] px-4 py-3 bg-muted" aria-label="Thinking">
                     <Loader2 className="h-4 w-4 animate-spin" />
                   </div>
                 </div>
@@ -270,7 +278,7 @@ export function Chatbot({ open }: { open: boolean }) {
             </CardContent>
           </ScrollArea>
 
-          <CardFooter className="border-t p-3">
+          <CardFooter className="p-3">
             <div className="flex w-full space-x-2">
               <Input
                 placeholder="Ask about projects, stack or experience"
@@ -279,15 +287,17 @@ export function Chatbot({ open }: { open: boolean }) {
                 onChange={(e) => setInput(e.target.value)}
                 onKeyDown={handleKeyDown}
                 disabled={isLoading}
-                className="flex-1"
+                className="flex-1 rounded-full"
               />
               <Button
                 size="icon"
+                variant="signal"
+                className="h-12 w-12 shrink-0"
                 onClick={() => handleSendMessage()}
                 aria-label="Send message"
                 disabled={isLoading || !input.trim()}
               >
-                <Send className="h-4 w-4" />
+                <ArrowUp className="h-5 w-5" />
               </Button>
             </div>
           </CardFooter>

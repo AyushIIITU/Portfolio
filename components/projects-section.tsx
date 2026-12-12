@@ -1,9 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { ExternalLink, Github, Sparkles } from "lucide-react";
 import { Button } from "./ui/button";
-import { Section } from "./section";
 import { askAssistant } from "@/lib/ask-assistant";
 
 interface Project {
@@ -16,6 +14,7 @@ interface Project {
   liveUrl?: string;
   liveLabel?: string;
   category: string[];
+  short?: string;
 }
 
 const projects: Project[] = [
@@ -55,6 +54,7 @@ const projects: Project[] = [
   {
     id: 3,
     title: "AI Greeting Card Platform (MetaCard)",
+    short: "Personal greeting cards written by the Gemini API.",
     description: "MetaCard lets people create and share personalized virtual cards for greetings, wishes and events. The Gemini API writes the card messages, and each card can be shared across platforms with a link.",
     image: "/metacard.png",
     tags: ["React", "Node.js", "Gemini API", "Tailwind CSS", "JavaScript"],
@@ -65,6 +65,7 @@ const projects: Project[] = [
   {
     id: 2,
     title: "Productivity App with ML Insights (Daily-Do)",
+    short: "Study timer and progress app with BERT-powered insights.",
     description: "Daily-Do is a collaborative productivity app with a real-time study timer, profile sharing for peer support and daily progress entries. BERT and TensorFlow models power its analytics and insights.",
     image: "/dailydo.png",
     tags: ["React", "Node.js", "Python", "BERT", "TensorFlow", "Tailwind CSS"],
@@ -76,6 +77,7 @@ const projects: Project[] = [
   {
     id: 1,
     title: "Campus Management System",
+    short: "Complaints, laundry, bus booking and tasks for IIIT Una.",
     description: "A campus management platform for IIIT Una that handles complaints and applications, laundry tracking, bus booking and task assignment in one place.",
     image: "/IIIT-UNA.png",
     tags: ["React", "Node.js", "MongoDB", "Bootstrap"],
@@ -87,6 +89,7 @@ const projects: Project[] = [
   {
     id: 6,
     title: "Accessible E-Commerce Website (BlindKart)",
+    short: "A shop built for visually impaired people, with audio feedback.",
     description: "BlindKart is an e-commerce site designed for visually impaired shoppers, with audio feedback for keyboard actions and guided navigation. Built with JavaScript, Node.js and MySQL.",
     image: "/blindkart.png",
     tags: ["JavaScript", "Node.js", "MySQL", "HTML", "CSS"],
@@ -96,106 +99,133 @@ const projects: Project[] = [
   },
 ];
 
+const FEATURED_COUNT = 3;
+
 export function ProjectsSection() {
-  const [featured, ...rest] = projects;
+  const featured = projects.slice(0, FEATURED_COUNT);
+  const rest = projects.slice(FEATURED_COUNT);
 
   return (
-    <Section
-      id="projects"
-      title="Projects"
-      intro="AI products and computer vision apps, plus the full-stack work behind them."
-    >
-      <FeaturedProject project={featured} />
+    <section id="work" className="wrap py-24 lg:py-32">
+      <h2 className="display text-[clamp(2.75rem,6.5vw,6rem)] font-semibold leading-[0.95]">
+        Selected work
+      </h2>
 
-      <ul className="mt-16 grid gap-x-10 gap-y-14 sm:grid-cols-2">
-        {rest.map((project) => (
-          <li key={project.id}>
-            <ProjectItem project={project} />
-          </li>
+      <div className="mt-16 space-y-24 lg:mt-24 lg:space-y-36">
+        {featured.map((project, index) => (
+          <FeaturedProject key={project.id} project={project} flip={index % 2 === 1} isAssistant={index === 0} />
         ))}
-      </ul>
-    </Section>
-  );
-}
-
-function Stack({ tags }: { tags: string[] }) {
-  return (
-    <p className="font-mono text-[13px] leading-relaxed text-muted-foreground">
-      {tags.join(", ")}
-    </p>
-  );
-}
-
-function FeaturedProject({ project }: { project: Project }) {
-  return (
-    <article className="grid gap-8 rounded-2xl border bg-card p-5 sm:p-8 md:grid-cols-2 md:items-center">
-      <div className="relative aspect-[16/10] overflow-hidden rounded-xl border bg-muted">
-        <Image
-          src={project.image}
-          alt={`Screenshot of ${project.title}`}
-          fill
-          sizes="(min-width: 768px) 28rem, 100vw"
-          className="object-cover"
-        />
       </div>
-      <div>
-        <h3 className="text-2xl font-semibold tracking-tight">{project.title}</h3>
-        <p className="mt-3 leading-relaxed text-muted-foreground">{project.description}</p>
-        <div className="mt-4">
-          <Stack tags={project.tags} />
+
+      <div className="mt-28 lg:mt-40">
+        <h3 className="display text-3xl font-semibold sm:text-4xl">More projects</h3>
+        <ul className="mt-8">
+          {rest.map((project) => (
+            <li key={project.id} className="border-t border-foreground/15 last:border-b">
+              <IndexRow project={project} />
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
+function splitTitle(title: string) {
+  // "AI Greeting Card Platform (MetaCard)" -> name "MetaCard", kind "AI Greeting Card Platform"
+  const match = title.match(/^(.*)\s\(([^)]+)\)$/);
+  return match ? { name: match[2], kind: match[1] } : { name: title, kind: "" };
+}
+
+function FeaturedProject({
+  project,
+  flip,
+  isAssistant,
+}: {
+  project: Project;
+  flip: boolean;
+  isAssistant: boolean;
+}) {
+  const { name, kind } = splitTitle(project.title);
+  const displayName = isAssistant ? "The assistant on this site" : name;
+  const displayKind = isAssistant ? "Portfolio chatbot (RAG)" : kind;
+
+  return (
+    <article className="grid gap-8 lg:grid-cols-12 lg:items-center lg:gap-12">
+      <a
+        href={project.liveUrl ?? project.githubUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        tabIndex={-1}
+        aria-hidden="true"
+        className={`group block overflow-hidden rounded-[1.25rem] bg-muted lg:col-span-7 ${flip ? "lg:order-2" : ""}`}
+      >
+        <div className="relative aspect-[16/10]">
+          <Image
+            src={project.image}
+            alt=""
+            fill
+            sizes="(min-width: 1024px) 50vw, 100vw"
+            className="object-cover object-top transition-transform duration-500 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:scale-[1.025]"
+          />
         </div>
-        <div className="mt-6 flex flex-wrap gap-3">
-          <Button onClick={() => askAssistant()}>
-            <Sparkles className="mr-2 h-4 w-4" /> Try the assistant
-          </Button>
-          <Button variant="outline" asChild>
-            <a href={project.githubUrl} target="_blank" rel="noopener noreferrer">
-              <Github className="mr-2 h-4 w-4" /> Code
-            </a>
-          </Button>
+      </a>
+
+      <div className={`lg:col-span-5 ${flip ? "lg:order-1" : ""}`}>
+        {displayKind && <p className="text-[15px] font-medium text-muted-foreground">{displayKind}</p>}
+        <h3 className="display mt-2 text-[clamp(2.25rem,4vw,3.5rem)] font-semibold leading-[1]">
+          {displayName}
+        </h3>
+        <p className="mt-6 text-lg leading-relaxed">{project.description}</p>
+        <p className="mt-5 text-[15px] leading-relaxed text-muted-foreground">
+          Built with {project.tags.join(", ")}.
+        </p>
+        <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
+          {isAssistant ? (
+            <Button onClick={() => askAssistant()}>Ask it a question</Button>
+          ) : (
+            project.liveUrl && (
+              <Button asChild>
+                <a href={project.liveUrl} target="_blank" rel="noopener noreferrer">
+                  {project.liveLabel ?? "Visit site"} ↗
+                </a>
+              </Button>
+            )
+          )}
+          <TextLink href={project.githubUrl}>Read the code ↗</TextLink>
         </div>
       </div>
     </article>
   );
 }
 
-function ProjectItem({ project }: { project: Project }) {
+function IndexRow({ project }: { project: Project }) {
+  const { name } = splitTitle(project.title);
   return (
-    <article className="group flex h-full flex-col">
-      <div className="relative aspect-[16/10] overflow-hidden rounded-xl border bg-muted">
-        <Image
-          src={project.image}
-          alt={`Screenshot of ${project.title}`}
-          fill
-          sizes="(min-width: 640px) 50vw, 100vw"
-          className="object-cover transition-transform duration-500 group-hover:scale-[1.02]"
-        />
-      </div>
-      <h3 className="mt-5 text-xl font-semibold tracking-tight">{project.title}</h3>
-      <p className="mt-2 leading-relaxed text-muted-foreground">{project.description}</p>
-      <div className="mt-3">
-        <Stack tags={project.tags} />
-      </div>
-      <div className="mt-auto flex flex-wrap gap-x-5 gap-y-2 pt-4 text-sm font-medium">
-        <a
-          href={project.githubUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center gap-1.5 rounded text-foreground underline-offset-4 hover:underline"
-        >
-          <Github className="h-4 w-4" /> Code
-        </a>
+    <div className="grid gap-2 py-6 sm:grid-cols-12 sm:items-baseline sm:gap-6">
+      <h4 className="display text-2xl font-semibold sm:col-span-4">{name}</h4>
+      <p className="leading-relaxed text-muted-foreground sm:col-span-5">
+        {project.short ?? project.description}
+      </p>
+      <div className="flex gap-5 text-[15px] sm:col-span-3 sm:justify-end">
         {project.liveUrl && (
-          <a
-            href={project.liveUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 rounded text-primary underline-offset-4 hover:underline"
-          >
-            <ExternalLink className="h-4 w-4" /> {project.liveLabel ?? "Live site"}
-          </a>
+          <TextLink href={project.liveUrl}>{project.liveLabel ?? "Visit site"} ↗</TextLink>
         )}
+        <TextLink href={project.githubUrl}>Code ↗</TextLink>
       </div>
-    </article>
+    </div>
+  );
+}
+
+function TextLink({ href, children }: { href: string; children: React.ReactNode }) {
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="inline-flex min-h-11 items-center font-medium underline decoration-foreground/25 decoration-2 underline-offset-[6px] transition-colors duration-150 hover:decoration-primary sm:min-h-0"
+    >
+      {children}
+    </a>
   );
 }

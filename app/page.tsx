@@ -9,7 +9,6 @@ import { Footer } from "@/components/footer";
 import { HeroSection } from "@/components/hero-section";
 import { Navbar } from "@/components/navbar";
 import { ProjectsSection } from "@/components/projects-section";
-import { SkillsSection } from "@/components/skills-section";
 import { ThemeProvider } from "@/components/theme-provider";
 import { Chatbot } from "@/components/chatbot";
 import ChatbotWrapper from "@/components/ChatbotWrapper";
@@ -25,7 +24,6 @@ export default function Home() {
             <ProjectsSection />
             <ExperienceSection />
             <AboutSection />
-            <SkillsSection />
             <ContactSection />
           </main>
           <Footer />
