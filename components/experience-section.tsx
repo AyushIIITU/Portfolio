@@ -1,8 +1,5 @@
 "use client";
 
-import Image from "next/image";
-import { Section } from "./section";
-
 interface Experience {
   id: number;
   role: string;
@@ -54,40 +51,40 @@ const experiences: Experience[] = [
 
 export function ExperienceSection() {
   return (
-    <Section id="experience" title="Experience" intro="Where I've built and shipped.">
-      <ol className="space-y-14">
+    <section id="experience" className="wrap py-24 lg:py-32">
+      <h2 className="display text-[clamp(2.75rem,6.5vw,6rem)] font-semibold leading-[0.95]">
+        Experience
+      </h2>
+      <ol className="mt-16 space-y-20 lg:mt-24">
         {experiences.map((exp) => (
-          <li key={exp.id} className="grid gap-3 sm:grid-cols-[9.5rem_minmax(0,1fr)] sm:gap-8">
-            <div className="font-mono text-[13px] leading-relaxed text-muted-foreground">
-              <p>{exp.period}</p>
-              <p>{exp.location}</p>
+          <li key={exp.id} className="grid gap-6 lg:grid-cols-12 lg:gap-12">
+            <div className="lg:col-span-5">
+              <h3 className="display text-[clamp(1.875rem,3.2vw,2.75rem)] font-semibold leading-[1.05]">
+                {exp.company}
+              </h3>
+              <p className="mt-3 text-lg font-medium">{exp.role}</p>
+              <p className="mt-1 text-[15px] text-muted-foreground">
+                {exp.period}, {exp.location.toLowerCase()}
+                {exp.note ? `. ${exp.note}.` : ""}
+              </p>
             </div>
-            <div>
-              <div className="flex items-center gap-3">
-                <span className="relative flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-lg border bg-white p-1">
-                  <Image src={exp.logo} alt="" width={40} height={40} className="h-full w-full object-contain" />
-                </span>
-                <div>
-                  <h3 className="text-xl font-semibold tracking-tight">{exp.role}</h3>
-                  <p className="text-muted-foreground">
-                    {exp.company}
-                    {exp.note ? `. ${exp.note}.` : ""}
-                  </p>
-                </div>
-              </div>
-              <p className="mt-4 max-w-prose leading-relaxed">{exp.description}</p>
-              <ul className="mt-4 max-w-prose list-disc space-y-2 pl-5 leading-relaxed text-muted-foreground marker:text-primary">
+            <div className="lg:col-span-7">
+              <p className="text-xl leading-relaxed">{exp.description}</p>
+              <ul className="mt-6 space-y-3">
                 {exp.achievements.map((achievement) => (
-                  <li key={achievement}>{achievement}</li>
+                  <li key={achievement} className="flex gap-4 leading-relaxed text-muted-foreground">
+                    <span aria-hidden="true" className="mt-[0.6em] h-1.5 w-1.5 shrink-0 rounded-full bg-foreground/60" />
+                    <span>{achievement}.</span>
+                  </li>
                 ))}
               </ul>
-              <p className="mt-4 font-mono text-[13px] leading-relaxed text-muted-foreground">
-                {exp.skills.join(", ")}
+              <p className="mt-6 text-[15px] leading-relaxed text-muted-foreground">
+                Worked with {exp.skills.join(", ")}.
               </p>
             </div>
           </li>
         ))}
       </ol>
-    </Section>
+    </section>
   );
 }

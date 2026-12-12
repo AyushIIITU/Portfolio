@@ -1,20 +1,16 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
-import Image from "next/image";
-import { Menu, X } from "lucide-react";
 import { ThemeToggle } from "./theme-toggle";
-import { Button } from "./ui/button";
 
-const RESUME_URL =
+export const RESUME_URL =
   "https://drive.google.com/file/d/1NAtVKFQdl_TaHJB3HwQca1QukV-NtAUC/view?usp=sharing";
 
 const links = [
-  { href: "#projects", label: "Projects" },
+  { href: "#work", label: "Work" },
   { href: "#experience", label: "Experience" },
   { href: "#about", label: "About" },
-  { href: "#skills", label: "Skills" },
   { href: "#contact", label: "Contact" },
 ];
 
@@ -22,59 +18,86 @@ export function Navbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const closeMenu = () => setIsMenuOpen(false);
 
+  useEffect(() => {
+    document.body.style.overflow = isMenuOpen ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [isMenuOpen]);
+
   return (
-    <header className="sticky top-0 z-40 w-full border-b border-border/70 bg-background/85 backdrop-blur supports-[backdrop-filter]:bg-background/70">
-      <nav
-        aria-label="Main"
-        className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between px-5 sm:px-8"
+    <header className="relative z-40">
+      <a
+        href="#work"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:rounded-full focus:bg-foreground focus:px-4 focus:py-2 focus:text-background"
       >
-        <Link href="#top" className="flex items-center gap-2.5 rounded-md font-semibold tracking-tight">
-          <Image src="/logo.png" alt="" width={32} height={32} className="h-8 w-8" />
-          <span className="text-lg">Ayush</span>
+        Skip to content
+      </a>
+      <nav aria-label="Main" className="wrap flex h-20 items-center justify-between">
+        <Link href="#top" className="display text-2xl font-semibold">
+          Ayush
         </Link>
 
-        <div className="hidden items-center gap-1 md:flex">
+        <div className="hidden items-center gap-8 md:flex">
           {links.map((link) => (
             <Link
               key={link.href}
               href={link.href}
-              className="rounded-md px-3 py-2 text-sm text-muted-foreground transition-colors hover:text-foreground"
+              className="text-[15px] text-muted-foreground transition-colors duration-150 hover:text-foreground"
             >
               {link.label}
             </Link>
           ))}
-          <Button asChild variant="outline" size="sm" className="ml-2">
-            <a href={RESUME_URL} target="_blank" rel="noopener noreferrer">
-              Resume
-            </a>
-          </Button>
+          <a
+            href={RESUME_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-[15px] font-medium underline decoration-foreground decoration-2 underline-offset-[6px] transition-opacity hover:opacity-70"
+          >
+            Resume ↗
+          </a>
           <ThemeToggle />
         </div>
 
         <div className="flex items-center gap-1 md:hidden">
           <ThemeToggle />
-          <Button
-            variant="ghost"
-            size="icon"
-            onClick={() => setIsMenuOpen((open) => !open)}
+          <button
+            type="button"
+            onClick={() => setIsMenuOpen(true)}
             aria-expanded={isMenuOpen}
             aria-controls="mobile-menu"
-            aria-label={isMenuOpen ? "Close menu" : "Open menu"}
+            className="h-11 rounded-full px-4 text-[15px] font-medium"
           >
-            {isMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-          </Button>
+            Menu
+          </button>
         </div>
       </nav>
 
       {isMenuOpen && (
-        <div id="mobile-menu" className="border-t border-border/70 bg-background md:hidden">
-          <div className="mx-auto flex max-w-6xl flex-col px-5 py-3">
+        <div
+          id="mobile-menu"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Menu"
+          className="fixed inset-0 z-50 flex flex-col bg-foreground text-background md:hidden"
+        >
+          <div className="wrap flex h-20 items-center justify-between">
+            <span className="display text-2xl font-semibold">Ayush</span>
+            <button
+              type="button"
+              onClick={closeMenu}
+              className="h-11 rounded-full px-4 text-[15px] font-medium"
+            >
+              Close
+            </button>
+          </div>
+          <div className="wrap flex flex-1 flex-col justify-center gap-2 pb-16">
             {links.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
                 onClick={closeMenu}
-                className="py-3 text-base text-foreground/90"
+                className="display py-1 text-5xl font-semibold"
               >
                 {link.label}
               </Link>
@@ -84,9 +107,9 @@ export function Navbar() {
               target="_blank"
               rel="noopener noreferrer"
               onClick={closeMenu}
-              className="py-3 text-base font-medium text-primary"
+              className="display py-1 text-5xl font-semibold text-background/60"
             >
-              Resume
+              Resume ↗
             </a>
           </div>
         </div>

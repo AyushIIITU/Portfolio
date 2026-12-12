@@ -16,7 +16,6 @@ import {
 import { Input } from "./ui/input";
 import { Textarea } from "./ui/textarea";
 // import { useToast } from "@/hooks/use-toast";
-import { Send } from "lucide-react";
 
 const formSchema = z.object({
   name: z.string().min(2, {
@@ -176,13 +175,11 @@ export function ContactForm() {
           />
         </div>
         <div>
-          <Button type="submit" disabled={isSubmitting} className="w-full">
+          <Button type="submit" size="lg" disabled={isSubmitting} className="w-full">
             {isSubmitting ? (
               <>Sending…</>
             ) : (
-              <>
-                <Send className="mr-2 h-4 w-4" /> Send message
-              </>
+              <>Send message</>
             )}
           </Button>
         </div>
