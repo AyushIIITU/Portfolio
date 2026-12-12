@@ -47,7 +47,7 @@ export function AboutSection() {
               I&apos;m an AI engineer at Cinemachines, where I work on AI orchestration, AI-based ads and chatbot systems built on RAG and multi-agent architectures, along with the pipelines that deploy them.
             </p>
             <p className="text-muted-foreground text-base sm:text-[1.05rem]">
-              I started out building web apps with the MERN stack and moved into Python and generative AI. Today I mostly work with LangChain, LangGraph, FastAPI and vector search, and I&apos;ve also built computer vision apps with YOLO and TensorFlow. My Computer Science degree is from IIIT Una.
+              I started out building web apps with the MERN stack and moved into Python and generative AI. Today I mostly work with LangChain, LangGraph, FastAPI and vector search, and I&apos;ve also built computer vision apps with YOLO and TensorFlow.
             </p>
             <p className="text-muted-foreground text-base sm:text-[1.05rem]">
               Outside work, I enjoy hackathons and side projects. In my free time, I love playing chess, exploring new music and reading books.
