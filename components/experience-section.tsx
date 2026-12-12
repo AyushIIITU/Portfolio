@@ -1,26 +1,30 @@
-"use client"
-import { useState, useRef } from "react";
-import { motion, useInView } from "framer-motion";
-import { 
-  Calendar, 
-  ChevronDown, 
-  ChevronUp, 
-  MapPin 
-} from "lucide-react";
-import { Card, CardContent } from "./ui/card";
-import { Button } from "./ui/button";
-import { Badge } from "./ui/badge";
-import { Separator } from "./ui/separator";
-import Image from "next/image";
+"use client";
 
-const experiences = [
+import Image from "next/image";
+import { Section } from "./section";
+
+interface Experience {
+  id: number;
+  role: string;
+  note?: string;
+  company: string;
+  logo: string;
+  location: string;
+  period: string;
+  description: string;
+  achievements: string[];
+  skills: string[];
+}
+
+const experiences: Experience[] = [
   {
     id: 1,
-    role: "AI Engineer (joined as AI Intern)",
-    company: "Cinemachines · BlinkAdz",
+    role: "AI Engineer",
+    note: "Joined as an AI intern",
+    company: "Cinemachines (BlinkAdz)",
     logo:"https://cinemachines.com/logo.png",
     location: "Remote",
-    period: "May 2025 - Present",
+    period: "May 2025 – now",
     description: "Build AI-based advertisements, RAG and multi-agent chatbot systems, and the pipelines that deploy them.",
     achievements: [
       "Engineered AI-based advertisements using dynamic templates for optimized content delivery",
@@ -35,7 +39,7 @@ const experiences = [
     company: "Indian Institute of Information Technology, Una",
     logo:"https://iiitu.ac.in/Indian_Institute_of_Information_Technology,_Una_logo.png",
     location: "Hybrid",
-    period: "Apr 2024 - May 2025",
+    period: "Apr 2024 – May 2025",
     description: "Led backend development for the institute website, including the admin and faculty panels.",
     achievements: [
       "Led a team that shipped a new feature improving response time and security",
@@ -49,188 +53,41 @@ const experiences = [
 ];
 
 export function ExperienceSection() {
-  const [expandedId, setExpandedId] = useState<number | null>(null);
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, amount: 0.2 });
-
-  const toggleExpand = (id: number) => {
-    setExpandedId(expandedId === id ? null : id);
-  };
-
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.2
-      }
-    }
-  };
-
-  const itemVariants = {
-    hidden: { y: 50, opacity: 0 },
-    visible: {
-      y: 0,
-      opacity: 1,
-      transition: {
-        type: "spring",
-        stiffness: 100,
-        damping: 12
-      }
-    }
-  };
-
   return (
-    <section id="experience" className="py-20">
-      <div className="container" ref={ref}>
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
-          transition={{ duration: 0.6 }}
-          className="mb-12 text-center"
-        >
-          <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">Work Experience</h2>
-          <p className="mt-4 text-muted-foreground">My professional journey and career highlights</p>
-        </motion.div>
-
-        <motion.div
-          variants={containerVariants}
-          initial="hidden"
-          animate={isInView ? "visible" : "hidden"}
-          className="relative mx-auto max-w-4xl"
-        >
-          {/* Timeline line */}
-          <div className="absolute left-0 top-0 bottom-0 ml-7 w-0.5 bg-border md:ml-[7.5rem]"></div>
-
-          {experiences.map((exp, index) => (
-            <motion.div
-              key={exp.id}
-              variants={itemVariants}
-              className="relative mb-12 last:mb-0"
-            >
-              <ExperienceCard 
-                experience={exp} 
-                isExpanded={expandedId === exp.id}
-                onToggle={() => toggleExpand(exp.id)}
-                isLast={index === experiences.length - 1}
-              />
-            </motion.div>
-          ))}
-        </motion.div>
-      </div>
-    </section>
-  );
-}
-
-interface ExperienceCardProps {
-  experience: typeof experiences[0];
-  isExpanded: boolean;
-  onToggle: () => void;
-  isLast: boolean;
-}
-
-function ExperienceCard({ experience, isExpanded, onToggle }: ExperienceCardProps) {
-  return (
-    <div className="flex flex-col md:flex-row">
-      {/* Timeline dot and date */}
-      <div className="flex flex-row items-center md:w-60 md:flex-col md:items-end md:pr-10">
-        <div className="relative z-10 flex h-20 w-30 items-center justify-center rounded-lg bg-background shadow-md overflow-hidden p-2">
-          {/* <Briefcase className="h-6 w-6 text-primary" />
-           */}
-           <Image src={experience.logo} alt="logo" width={100} height={60} className="object-contain w-full h-full" />
-        </div>
-        <div className="ml-4 md:ml-0 md:mt-2">
-          <div className="flex items-center text-sm text-muted-foreground">
-            <Calendar className="mr-1 h-4 w-4" />
-            {experience.period}
-          </div>
-        </div>
-      </div>
-
-      {/* Card content */}
-      <div className="mt-4 flex-1 md:mt-0">
-        <motion.div
-          layout
-          transition={{ layout: { duration: 0.3, type: "spring" } }}
-        >
-          <Card className="overflow-hidden">
-            <CardContent className="p-6">
-              <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-center">
+    <Section id="experience" title="Experience" intro="Where I've built and shipped.">
+      <ol className="space-y-14">
+        {experiences.map((exp) => (
+          <li key={exp.id} className="grid gap-3 sm:grid-cols-[9.5rem_minmax(0,1fr)] sm:gap-8">
+            <div className="font-mono text-[13px] leading-relaxed text-muted-foreground">
+              <p>{exp.period}</p>
+              <p>{exp.location}</p>
+            </div>
+            <div>
+              <div className="flex items-center gap-3">
+                <span className="relative flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-lg border bg-white p-1">
+                  <Image src={exp.logo} alt="" width={40} height={40} className="h-full w-full object-contain" />
+                </span>
                 <div>
-                  <h3 className="text-xl font-semibold">{experience.role}</h3>
-                  <p className="text-lg font-medium text-primary">{experience.company}</p>
-                </div>
-                <div className="flex items-center text-sm text-muted-foreground">
-                  <MapPin className="mr-1 h-4 w-4" />
-                  {experience.location}
+                  <h3 className="text-xl font-semibold tracking-tight">{exp.role}</h3>
+                  <p className="text-muted-foreground">
+                    {exp.company}
+                    {exp.note ? `. ${exp.note}.` : ""}
+                  </p>
                 </div>
               </div>
-
-              <p className="mt-4 text-muted-foreground">{experience.description}</p>
-
-              <motion.div
-                initial={false}
-                animate={{ height: isExpanded ? "auto" : 0, opacity: isExpanded ? 1 : 0 }}
-                transition={{ duration: 0.3 }}
-                className="overflow-hidden"
-              >
-                {isExpanded && (
-                  <div className="mt-4 space-y-4">
-                    <Separator />
-                    <div>
-                      <h4 className="mb-2 font-semibold">Key Achievements</h4>
-                      <ul className="ml-5 list-disc space-y-1 text-muted-foreground">
-                        {experience.achievements.map((achievement, i) => (
-                          <motion.li
-                            key={i}
-                            initial={{ opacity: 0, x: -10 }}
-                            animate={{ opacity: 1, x: 0 }}
-                            transition={{ delay: i * 0.1 }}
-                          >
-                            {achievement}
-                          </motion.li>
-                        ))}
-                      </ul>
-                    </div>
-                    <div>
-                      <h4 className="mb-2 font-semibold">Technologies Used</h4>
-                      <div className="flex flex-wrap gap-2">
-                        {experience.skills.map((skill, i) => (
-                          <motion.div
-                            key={i}
-                            initial={{ opacity: 0, scale: 0.8 }}
-                            animate={{ opacity: 1, scale: 1 }}
-                            transition={{ delay: i * 0.05 }}
-                          >
-                            <Badge variant="secondary">{skill}</Badge>
-                          </motion.div>
-                        ))}
-                      </div>
-                    </div>
-                  </div>
-                )}
-              </motion.div>
-
-              <Button
-                variant="ghost"
-                size="sm"
-                className="mt-4"
-                onClick={onToggle}
-              >
-                {isExpanded ? (
-                  <>
-                    <ChevronUp className="mr-1 h-4 w-4" /> Show Less
-                  </>
-                ) : (
-                  <>
-                    <ChevronDown className="mr-1 h-4 w-4" /> Show More
-                  </>
-                )}
-              </Button>
-            </CardContent>
-          </Card>
-        </motion.div>
-      </div>
-    </div>
+              <p className="mt-4 max-w-prose leading-relaxed">{exp.description}</p>
+              <ul className="mt-4 max-w-prose list-disc space-y-2 pl-5 leading-relaxed text-muted-foreground marker:text-primary">
+                {exp.achievements.map((achievement) => (
+                  <li key={achievement}>{achievement}</li>
+                ))}
+              </ul>
+              <p className="mt-4 font-mono text-[13px] leading-relaxed text-muted-foreground">
+                {exp.skills.join(", ")}
+              </p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </Section>
   );
 }

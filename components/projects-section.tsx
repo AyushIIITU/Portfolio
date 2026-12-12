@@ -1,13 +1,22 @@
 "use client";
 
-import { useState, useRef } from "react";
 import Image from "next/image";
+import { ExternalLink, Github, Sparkles } from "lucide-react";
 import { Button } from "./ui/button";
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "./ui/card";
-import { Badge } from "./ui/badge";
-import { ExternalLink, Github } from "lucide-react";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "./ui/tabs";
-import { motion, useInView } from "framer-motion";
+import { Section } from "./section";
+import { askAssistant } from "@/lib/ask-assistant";
+
+interface Project {
+  id: number;
+  title: string;
+  description: string;
+  image: string;
+  tags: string[];
+  githubUrl: string;
+  liveUrl?: string;
+  liveLabel?: string;
+  category: string[];
+}
 
 const projects: Project[] = [
   {
@@ -17,7 +26,7 @@ const projects: Project[] = [
     image: "/coustomChatbot.png",
     tags: ["LangChain", "RAG", "FAISS", "HuggingFace", "OpenRouter", "Next.js"],
     liveUrl: "https://portfolio-ayushiiitus-projects.vercel.app/?open=true",
-    liveLabel: "Try It",
+    liveLabel: "Try it",
     githubUrl: "https://github.com/AyushIIITU/Portfolio-ChatBot",
     category: ["web", "ai"],
   },
@@ -28,7 +37,7 @@ const projects: Project[] = [
     image: "/chatbot.webp",
     tags: ["Python", "LangChain", "Ollama", "FAISS", "Flutter", "SQLite"],
     liveUrl: "https://documenter.getpostman.com/view/32615809/2sAYXEDJ1e",
-    liveLabel: "API Docs",
+    liveLabel: "API docs",
     githubUrl: "https://github.com/AyushIIITU/IIITU-Hackathon-Backend",
     category: ["ai", "mobile"],
   },
@@ -39,7 +48,7 @@ const projects: Project[] = [
     image: "/roadDamage.png",
     tags: ["YOLO", "Python", "React Native", "Expo", "WebSockets", "MongoDB"],
     liveUrl: "https://drive.google.com/file/d/1JuoTKgZAW7sPpliZe74aSjkN_ZpjibFX/view?resourcekey",
-    liveLabel: "Watch Demo",
+    liveLabel: "Watch demo",
     githubUrl: "https://github.com/AyushIIITU/RoadSafty",
     category: ["mobile", "ai"],
   },
@@ -60,7 +69,7 @@ const projects: Project[] = [
     image: "/dailydo.png",
     tags: ["React", "Node.js", "Python", "BERT", "TensorFlow", "Tailwind CSS"],
     liveUrl: "https://www.youtube.com/watch?v=MlHh5dJS2BE",
-    liveLabel: "Watch Demo",
+    liveLabel: "Watch demo",
     githubUrl: "https://github.com/AyushIIITU/Daily-Done",
     category: ["web", "ai"],
   },
@@ -71,7 +80,7 @@ const projects: Project[] = [
     image: "/IIIT-UNA.png",
     tags: ["React", "Node.js", "MongoDB", "Bootstrap"],
     liveUrl: "https://www.youtube.com/watch?v=ZEZ7gy2EYAk",
-    liveLabel: "Watch Demo",
+    liveLabel: "Watch demo",
     githubUrl: "https://github.com/AyushIIITU/Campus-Management-System",
     category: ["web"],
   },
@@ -88,209 +97,105 @@ const projects: Project[] = [
 ];
 
 export function ProjectsSection() {
-  const [activeTab, setActiveTab] = useState("all");
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, amount: 0.1 });
-
-  const filteredProjects = activeTab === "all" 
-    ? projects 
-    : projects.filter(project => project.category.some(category => category === activeTab));
-
-    const containerVariants = {
-      hidden: { opacity: 0 },
-      visible: {
-        opacity: 1,
-        transition: {
-        staggerChildren: 0.1
-      }
-    }
-  };
-
-  const itemVariants = {
-    hidden: { y: 20, opacity: 0 },
-    visible: {
-      y: 0,
-      opacity: 1,
-      transition: {
-        type: "spring",
-        stiffness: 100,
-        damping: 12
-      }
-    }
-  };
+  const [featured, ...rest] = projects;
 
   return (
-    <section id="projects" className="py-20" ref={ref}>
-      <div className="container">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
-          transition={{ duration: 0.6 }}
-          className="mb-12 text-center"
-        >
-          <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">My Projects</h2>
-          <p className="mt-4 text-muted-foreground">AI products, computer vision apps and the full-stack work behind them</p>
-        </motion.div>
-        
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
-          transition={{ duration: 0.6, delay: 0.2 }}
-        >
-          <Tabs defaultValue="all" className="mb-12" onValueChange={setActiveTab}>
-            <div className="flex justify-center">
-              <TabsList>
-                <TabsTrigger value="all">All</TabsTrigger>
-                <TabsTrigger value="web">Web</TabsTrigger>
-                <TabsTrigger value="mobile">Mobile</TabsTrigger>
-                <TabsTrigger value="ai">AI</TabsTrigger>
-                {/* <TabsTrigger value="data">Data</TabsTrigger> */}
-              </TabsList>
-            </div>
-            
-            <TabsContent value="all" className="mt-8">
-              <motion.div
-                variants={containerVariants}
-                initial="hidden"
-                animate={isInView ? "visible" : "hidden"}
-                className="grid gap-8 sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3"
-              >
-                {filteredProjects.map((project) => (
-                  <motion.div key={project.id} variants={itemVariants} className="h-full">
-                    <ProjectCard project={project} />
-                  </motion.div>
-                ))}
-              </motion.div>
-            </TabsContent>
-            
-            <TabsContent value="web" className="mt-8">
-              <motion.div
-                variants={containerVariants}
-                initial="hidden"
-                animate={isInView ? "visible" : "hidden"}
-                className="grid gap-8 sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3"
-              >
-                {filteredProjects.map((project) => (
-                  <motion.div key={project.id} variants={itemVariants} className="h-full">
-                    <ProjectCard project={project} />
-                  </motion.div>
-                ))}
-              </motion.div>
-            </TabsContent>
-            
-            <TabsContent value="mobile" className="mt-8">
-              <motion.div
-                variants={containerVariants}
-                initial="hidden"
-                animate={isInView ? "visible" : "hidden"}
-                className="grid gap-8 sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3"
-              >
-                {filteredProjects.map((project) => (
-                  <motion.div key={project.id} variants={itemVariants} className="h-full">
-                    <ProjectCard project={project} />
-                  </motion.div>
-                ))}
-              </motion.div>
-            </TabsContent>
-            
-            <TabsContent value="ai" className="mt-8">
-              <motion.div
-                variants={containerVariants}
-                initial="hidden"
-                animate={isInView ? "visible" : "hidden"}
-                className="grid gap-8 sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3"
-              >
-                {filteredProjects.map((project) => (
-                  <motion.div key={project.id} variants={itemVariants} className="h-full">
-                    <ProjectCard project={project} />
-                  </motion.div>
-                ))}
-              </motion.div>
-            </TabsContent>
-            
-            <TabsContent value="data" className="mt-8">
-              <motion.div
-                variants={containerVariants}
-                initial="hidden"
-                animate={isInView ? "visible" : "hidden"}
-                className="grid gap-8 sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3"
-              >
-                {filteredProjects.map((project) => (
-                  <motion.div key={project.id} variants={itemVariants} className="h-full">
-                    <ProjectCard project={project} />
-                  </motion.div>
-                ))}
-              </motion.div>
-            </TabsContent>
-          </Tabs>
-        </motion.div>
-      </div>
-    </section>
+    <Section
+      id="projects"
+      title="Projects"
+      intro="AI products and computer vision apps, plus the full-stack work behind them."
+    >
+      <FeaturedProject project={featured} />
+
+      <ul className="mt-16 grid gap-x-10 gap-y-14 sm:grid-cols-2">
+        {rest.map((project) => (
+          <li key={project.id}>
+            <ProjectItem project={project} />
+          </li>
+        ))}
+      </ul>
+    </Section>
   );
 }
 
-interface Project {
-  id: number;
-  title: string;
-  description: string;
-  image: string;
-  tags: string[];
-  githubUrl: string;
-  liveUrl?: string;
-  liveLabel?: string;
-  category: string[];
-}
-function ProjectCard({ project }: { project: Project }) {
-  const cardRef = useRef(null);
-  const isInView = useInView(cardRef, { once: true, amount: 0.2 });
-
+function Stack({ tags }: { tags: string[] }) {
   return (
-    <motion.div
-      ref={cardRef}
-      whileHover={{ y: -5 }}
-      transition={{ type: "spring", stiffness: 300 }}
-      className="h-full"
-    >
-      <Card className="flex h-full flex-col overflow-hidden transition-all hover:border-primary/50 hover:shadow-lg hover:shadow-primary/10">
-        <div className="relative h-48 w-full overflow-hidden">
-          <Image
-            src={project.image}
-            alt={project.title}
-            fill
-            className="object-cover transition-transform hover:scale-105"
-          />
+    <p className="font-mono text-[13px] leading-relaxed text-muted-foreground">
+      {tags.join(", ")}
+    </p>
+  );
+}
+
+function FeaturedProject({ project }: { project: Project }) {
+  return (
+    <article className="grid gap-8 rounded-2xl border bg-card p-5 sm:p-8 md:grid-cols-2 md:items-center">
+      <div className="relative aspect-[16/10] overflow-hidden rounded-xl border bg-muted">
+        <Image
+          src={project.image}
+          alt={`Screenshot of ${project.title}`}
+          fill
+          sizes="(min-width: 768px) 28rem, 100vw"
+          className="object-cover"
+        />
+      </div>
+      <div>
+        <h3 className="text-2xl font-semibold tracking-tight">{project.title}</h3>
+        <p className="mt-3 leading-relaxed text-muted-foreground">{project.description}</p>
+        <div className="mt-4">
+          <Stack tags={project.tags} />
         </div>
-        <CardHeader>
-          <CardTitle>{project.title}</CardTitle>
-          <CardDescription>{project.description}</CardDescription>
-        </CardHeader>
-        <CardContent>
-          <div className="flex flex-wrap gap-2">
-            {project.tags.map((tag:string, index:number) => (
-              <motion.div
-                key={tag}
-                initial={{ opacity: 0, scale: 0.8 }}
-                animate={isInView ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.8 }}
-                transition={{ delay: index * 0.1 }}
-              >
-                <Badge variant="secondary">{tag}</Badge>
-              </motion.div>
-            ))}
-          </div>
-        </CardContent>
-        <CardFooter className="mt-auto flex justify-between">
-          <Button variant="outline" size="sm" asChild>
+        <div className="mt-6 flex flex-wrap gap-3">
+          <Button onClick={() => askAssistant()}>
+            <Sparkles className="mr-2 h-4 w-4" /> Try the assistant
+          </Button>
+          <Button variant="outline" asChild>
             <a href={project.githubUrl} target="_blank" rel="noopener noreferrer">
               <Github className="mr-2 h-4 w-4" /> Code
             </a>
           </Button>
-         {project?.liveUrl && <Button size="sm" asChild>
-            <a href={project.liveUrl} target="_blank" rel="noopener noreferrer">
-              <ExternalLink className="mr-2 h-4 w-4" /> {project.liveLabel ?? "Live Demo"}
-            </a>
-          </Button>}
-        </CardFooter>
-      </Card>
-    </motion.div>
+        </div>
+      </div>
+    </article>
+  );
+}
+
+function ProjectItem({ project }: { project: Project }) {
+  return (
+    <article className="group flex h-full flex-col">
+      <div className="relative aspect-[16/10] overflow-hidden rounded-xl border bg-muted">
+        <Image
+          src={project.image}
+          alt={`Screenshot of ${project.title}`}
+          fill
+          sizes="(min-width: 640px) 50vw, 100vw"
+          className="object-cover transition-transform duration-500 group-hover:scale-[1.02]"
+        />
+      </div>
+      <h3 className="mt-5 text-xl font-semibold tracking-tight">{project.title}</h3>
+      <p className="mt-2 leading-relaxed text-muted-foreground">{project.description}</p>
+      <div className="mt-3">
+        <Stack tags={project.tags} />
+      </div>
+      <div className="mt-auto flex flex-wrap gap-x-5 gap-y-2 pt-4 text-sm font-medium">
+        <a
+          href={project.githubUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-1.5 rounded text-foreground underline-offset-4 hover:underline"
+        >
+          <Github className="h-4 w-4" /> Code
+        </a>
+        {project.liveUrl && (
+          <a
+            href={project.liveUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 rounded text-primary underline-offset-4 hover:underline"
+          >
+            <ExternalLink className="h-4 w-4" /> {project.liveLabel ?? "Live site"}
+          </a>
+        )}
+      </div>
+    </article>
   );
 }

@@ -1,104 +1,154 @@
 "use client";
 
-import { ArrowRight, Github, Linkedin, Mail, Sparkles } from "lucide-react";
-import { Button } from "./ui/button";
-import Link from "next/link";
+import { useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { motion } from "framer-motion";
+import { ArrowUp, Github, Linkedin, Mail } from "lucide-react";
+import { Button } from "./ui/button";
+import { askAssistant } from "@/lib/ask-assistant";
+
+const SUGGESTIONS = [
+  "What does Ayush build at Cinemachines?",
+  "Which AI projects has he shipped?",
+  "What is his tech stack?",
+];
+
+const reveal = {
+  hidden: { opacity: 0, y: 16 },
+  visible: (i: number) => ({
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.6, delay: 0.1 + i * 0.12, ease: [0.22, 1, 0.36, 1] },
+  }),
+};
 
 export function HeroSection() {
+  const [question, setQuestion] = useState("");
+
+  const submit = (event: React.FormEvent) => {
+    event.preventDefault();
+    const text = question.trim();
+    if (!text) {
+      askAssistant();
+      return;
+    }
+    askAssistant(text);
+    setQuestion("");
+  };
+
   return (
-    <section className="relative w-full overflow-hidden py-20 md:py-32">
-      <div aria-hidden="true" className="hero-glow pointer-events-none absolute inset-0 -z-10" />
-      <div className="container sm:px-0 px-1 flex flex-col items-center justify-between gap-12 md:flex-row">
-        <motion.div 
-          initial={{ opacity: 0, x: -50 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.8, ease: "easeOut" }}
-          className="flex flex-col space-y-6 md:w-1/2"
-        >
-          <motion.h1 
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.5, delay: 0.3 }}
-            className="text-4xl font-bold tracking-tight sm:text-5xl md:text-6xl"
+    <section id="top" className="relative">
+      <div className="mx-auto grid w-full max-w-6xl gap-12 px-5 pb-20 pt-14 sm:px-8 sm:pt-20 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center lg:gap-16 lg:pb-28">
+        <div className="max-w-2xl">
+          <motion.h1
+            custom={0}
+            initial="hidden"
+            animate="visible"
+            variants={reveal}
+            className="text-5xl font-semibold tracking-tight sm:text-6xl lg:text-7xl"
           >
-            Hi, I&apos;m <span className="text-gradient">Ayush</span>
+            Ayush
           </motion.h1>
-          <motion.h2 
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.5, delay: 0.5 }}
-            className="text-2xl font-semibold text-muted-foreground sm:text-3xl"
+          <motion.p
+            custom={1}
+            initial="hidden"
+            animate="visible"
+            variants={reveal}
+            className="mt-5 max-w-[36rem] text-xl leading-relaxed text-foreground/80 sm:text-2xl sm:leading-snug"
           >
-            AI Engineer
-          </motion.h2>
-          <motion.p 
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.5, delay: 0.7 }}
-            className="max-w-[42rem] leading-normal text-muted-foreground sm:text-xl sm:leading-8"
-          >
-            I build LLM-powered products: multi-agent systems, RAG pipelines and AI tools. Currently at Cinemachines, working on AI orchestration and AI-based ads.
+            AI engineer at Cinemachines. I build LLM agents, retrieval systems and computer vision
+            apps, and the pipelines that put them in front of real users.
           </motion.p>
-          <motion.div 
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.9 }}
-            className="flex flex-wrap gap-4"
+
+          <motion.form
+            custom={2}
+            initial="hidden"
+            animate="visible"
+            variants={reveal}
+            onSubmit={submit}
+            className="mt-10"
+            aria-label="Ask my AI assistant"
+          >
+            <label htmlFor="hero-question" className="text-sm font-medium">
+              Ask my AI assistant about my work
+            </label>
+            <div className="mt-2 flex items-center gap-2 rounded-xl border bg-card p-2 pl-4 shadow-sm transition-shadow focus-within:border-primary/60 focus-within:shadow-md">
+              <span aria-hidden="true" className="font-mono text-primary">
+                &gt;
+              </span>
+              <input
+                id="hero-question"
+                value={question}
+                onChange={(e) => setQuestion(e.target.value)}
+                placeholder="What has Ayush built with RAG?"
+                autoComplete="off"
+                className="min-w-0 flex-1 bg-transparent py-2 font-mono text-[15px] outline-none placeholder:text-muted-foreground/80"
+              />
+              <Button type="submit" size="icon" className="shrink-0 rounded-lg" aria-label="Ask">
+                <ArrowUp className="h-4 w-4" />
+              </Button>
+            </div>
+            <div className="mt-3 flex flex-wrap gap-2">
+              {SUGGESTIONS.map((suggestion) => (
+                <button
+                  key={suggestion}
+                  type="button"
+                  onClick={() => askAssistant(suggestion)}
+                  className="rounded-full border bg-background px-3 py-1.5 text-sm text-muted-foreground transition-colors hover:border-primary/50 hover:text-foreground"
+                >
+                  {suggestion}
+                </button>
+              ))}
+            </div>
+          </motion.form>
+
+          <motion.div
+            custom={3}
+            initial="hidden"
+            animate="visible"
+            variants={reveal}
+            className="mt-10 flex flex-wrap items-center gap-3"
           >
             <Button asChild>
-              <Link href="#contact">
-                Contact Me <ArrowRight className="ml-2 h-4 w-4" />
-              </Link>
+              <Link href="#projects">See my projects</Link>
             </Button>
-            <Button variant="outline" asChild>
-              <Link href="#projects">View Projects</Link>
+            <Button asChild variant="outline">
+              <Link href="#contact">Get in touch</Link>
             </Button>
-            <Button
-              variant="secondary"
-              onClick={() => window.dispatchEvent(new Event("open-chatbot"))}
-            >
-              <Sparkles className="mr-2 h-4 w-4 text-primary" /> Ask my AI assistant
-            </Button>
+            <div className="ml-1 flex items-center">
+              <Button variant="ghost" size="icon" asChild>
+                <a href="https://github.com/AyushIIITU" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+                  <Github className="h-5 w-5" />
+                </a>
+              </Button>
+              <Button variant="ghost" size="icon" asChild>
+                <a href="https://www.linkedin.com/in/ayush-ba444b257" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                  <Linkedin className="h-5 w-5" />
+                </a>
+              </Button>
+              <Button variant="ghost" size="icon" asChild>
+                <a href="mailto:ayush01122004@gmail.com" aria-label="Email">
+                  <Mail className="h-5 w-5" />
+                </a>
+              </Button>
+            </div>
           </motion.div>
-          <motion.div 
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.5, delay: 1.1 }}
-            className="flex gap-4"
-          >
-            <Button variant="ghost" size="icon" asChild>
-              <Link href="https://github.com/AyushIIITU" target="_blank" rel="noopener noreferrer">
-                <Github className="h-5 w-5" />
-                <span className="sr-only">GitHub</span>
-              </Link>
-            </Button>
-            <Button variant="ghost" size="icon" asChild>
-              <Link href="https://www.linkedin.com/in/ayush-ba444b257" target="_blank" rel="noopener noreferrer">
-                <Linkedin className="h-5 w-5" />
-                <span className="sr-only">LinkedIn</span>
-              </Link>
-            </Button>
-            <Button variant="ghost" size="icon" asChild>
-              <Link href="mailto:ayush01122004@gmail.com">
-                <Mail className="h-5 w-5" />
-                <span className="sr-only">Email</span>
-              </Link>
-            </Button>
-          </motion.div>
-        </motion.div>
-        <motion.div 
-          initial={{ opacity: 0, scale: 0.8 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.8, ease: "easeOut" }}
-          className="relative mx-auto md:mx-0 rounded-full bg-gradient-to-tr from-indigo-500 via-purple-500 to-cyan-400 p-1 shadow-2xl shadow-indigo-500/20"
+        </div>
+
+        <motion.div
+          custom={1}
+          initial="hidden"
+          animate="visible"
+          variants={reveal}
+          className="order-first w-28 sm:w-40 lg:order-none lg:w-72"
         >
-          <div className="relative h-56 w-56 sm:h-72 sm:w-72 md:h-96 md:w-96 overflow-hidden rounded-full border-4 border-background">
+          <div className="relative aspect-[4/5] overflow-hidden rounded-2xl border bg-muted">
             <Image
               src="https://iiitu.ac.in/DevTeam/AYUSH%20KUMAR.jpg"
               alt="Portrait of Ayush"
               fill
+              sizes="(min-width: 1024px) 18rem, 13rem"
               className="object-cover"
               priority
             />
