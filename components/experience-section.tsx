@@ -73,7 +73,7 @@ export function ExperienceSection() {
               <ul className="mt-6 space-y-3">
                 {exp.achievements.map((achievement) => (
                   <li key={achievement} className="flex gap-4 leading-relaxed text-muted-foreground">
-                    <span aria-hidden="true" className="mt-[0.6em] h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />
+                    <span aria-hidden="true" className="mt-[0.6em] h-1.5 w-1.5 shrink-0 rounded-full bg-foreground/60" />
                     <span>{achievement}.</span>
                   </li>
                 ))}

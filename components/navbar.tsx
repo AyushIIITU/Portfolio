@@ -52,7 +52,7 @@ export function Navbar() {
             href={RESUME_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-[15px] font-medium underline decoration-primary decoration-2 underline-offset-[6px] transition-colors hover:text-primary"
+            className="text-[15px] font-medium underline decoration-foreground decoration-2 underline-offset-[6px] transition-opacity hover:opacity-70"
           >
             Resume ↗
           </a>
@@ -107,7 +107,7 @@ export function Navbar() {
               target="_blank"
               rel="noopener noreferrer"
               onClick={closeMenu}
-              className="display py-1 text-5xl font-semibold text-primary"
+              className="display py-1 text-5xl font-semibold text-background/60"
             >
               Resume ↗
             </a>

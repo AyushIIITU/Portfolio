@@ -56,7 +56,7 @@ export function HeroSection() {
                 autoComplete="off"
                 className="h-12 min-w-0 flex-1 bg-transparent text-base outline-none placeholder:text-background/55 sm:text-lg"
               />
-              <Button type="submit" variant="signal" size="lg" className="shrink-0">
+              <Button type="submit" size="lg" className="shrink-0 bg-background text-foreground hover:bg-background/85">
                 Ask
               </Button>
             </div>
@@ -66,7 +66,7 @@ export function HeroSection() {
                   key={suggestion}
                   type="button"
                   onClick={() => askAssistant(suggestion)}
-                  className="min-h-11 text-left underline decoration-foreground/25 underline-offset-4 transition-colors duration-150 hover:text-foreground hover:decoration-primary sm:min-h-0"
+                  className="min-h-11 text-left underline decoration-foreground/25 underline-offset-4 transition-colors duration-150 hover:text-foreground hover:decoration-foreground sm:min-h-0"
                 >
                   {suggestion}
                 </button>
@@ -79,13 +79,13 @@ export function HeroSection() {
           className="rise order-first w-28 sm:w-40 lg:order-none lg:col-span-4 lg:w-full lg:pt-3"
           style={delay(40)}
         >
-          <div className="relative aspect-[4/5] overflow-hidden rounded-[1.25rem] bg-primary lg:aspect-auto lg:h-full lg:min-h-[30rem]">
+          <div className="relative aspect-[4/5] overflow-hidden rounded-[1.25rem] bg-muted lg:aspect-auto lg:h-full lg:min-h-[30rem]">
             <Image
               src="https://iiitu.ac.in/DevTeam/AYUSH%20KUMAR.jpg"
               alt="Portrait of Ayush"
               fill
               sizes="(min-width: 1024px) 26rem, 11rem"
-              className="object-cover grayscale brightness-[1.2] contrast-[1.2] mix-blend-multiply"
+              className="object-cover grayscale contrast-[1.05]"
               priority
             />
           </div>

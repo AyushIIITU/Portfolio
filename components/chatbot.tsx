@@ -207,7 +207,7 @@ export function Chatbot({ open }: { open: boolean }) {
             size="lg"
             className="gap-3 pl-5 shadow-[0_8px_30px_-12px_rgb(0_0_0/0.45)]"
           >
-            <span aria-hidden="true" className="h-2.5 w-2.5 rounded-full bg-primary" />
+            <span aria-hidden="true" className="h-2.5 w-2.5 rounded-full bg-background" />
             Ask my assistant
           </Button>
         )}

@@ -223,7 +223,7 @@ function TextLink({ href, children }: { href: string; children: React.ReactNode 
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      className="inline-flex min-h-11 items-center font-medium underline decoration-foreground/25 decoration-2 underline-offset-[6px] transition-colors duration-150 hover:decoration-primary sm:min-h-0"
+      className="inline-flex min-h-11 items-center font-medium underline decoration-foreground/25 decoration-2 underline-offset-[6px] transition-colors duration-150 hover:decoration-foreground sm:min-h-0"
     >
       {children}
     </a>
