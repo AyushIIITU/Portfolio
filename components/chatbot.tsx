@@ -11,13 +11,20 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { ScrollArea } from "@/components/ui/scroll-area";
-import { Loader2, Send, X, MessageSquare } from "lucide-react";
+import { Loader2, Send, X, Sparkles } from "lucide-react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 type Message = {
   role: "user" | "assistant";
   content: string;
 };
+
+const SUGGESTED_QUESTIONS = [
+  "What does Ayush work on at Cinemachines?",
+  "Which AI projects has Ayush built?",
+  "What is Ayush's tech stack?",
+  "How can I contact Ayush?",
+];
 
 export function Chatbot({ open }: { open: boolean }) {
   const [isOpen, setIsOpen] = useState(() => {
@@ -34,7 +41,7 @@ export function Chatbot({ open }: { open: boolean }) {
     {
       role: "assistant",
       content:
-        "Hi there! I'm your portfolio assistant. How can I help you with information about this portfolio?",
+        "Hi! I'm Ayush's AI assistant. Ask me about Ayush's projects, skills or experience.",
     },
   ]);
   const [input, setInput] = useState("");
@@ -63,6 +70,16 @@ export function Chatbot({ open }: { open: boolean }) {
       sessionStorage.removeItem('chatbot-closed');
     }
   };
+
+  // Let other parts of the page (like the hero button) open the chat
+  useEffect(() => {
+    const openFromEvent = () => {
+      setIsOpen(true);
+      sessionStorage.removeItem("chatbot-closed");
+    };
+    window.addEventListener("open-chatbot", openFromEvent);
+    return () => window.removeEventListener("open-chatbot", openFromEvent);
+  }, []);
 
   // Function to scroll to the bottom of the messages
   const scrollToBottom = () => {
@@ -96,11 +113,12 @@ export function Chatbot({ open }: { open: boolean }) {
   }, [isOpen]);
 
   // Function to handle sending a message
-  const handleSendMessage = async () => {
-    if (!input.trim()) return;
+  const handleSendMessage = async (text?: string) => {
+    const question = (text ?? input).trim();
+    if (!question || isLoading) return;
 
     // Add user message to the chat
-    const userMessage = { role: "user" as const, content: input };
+    const userMessage = { role: "user" as const, content: question };
     setMessages((prev) => [...prev, userMessage]);
     setInput("");
     setIsLoading(true);
@@ -112,7 +130,7 @@ export function Chatbot({ open }: { open: boolean }) {
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify({ question: input }),
+        body: JSON.stringify({ question }),
       });
 
       const data = await response.json();
@@ -157,24 +175,29 @@ export function Chatbot({ open }: { open: boolean }) {
         {!isOpen && (
           <Button
             onClick={handleOpen}
-            className="rounded-full w-12 h-12 p-0 flex items-center justify-center shadow-lg"
+            aria-label="Open the AI assistant"
+            className="h-12 rounded-full px-5 shadow-lg shadow-primary/25"
           >
-            <MessageSquare className="h-6 w-6" />
+            <Sparkles className="mr-2 h-5 w-5" /> Ask my AI
           </Button>
         )}
       </div>
 
       {/* Chat window */}
       {isOpen && (
-        <Card className="fixed bottom-0 right-0 left-0 sm:bottom-4 sm:right-4 sm:left-auto w-full sm:w-96 h-[100dvh] sm:h-96 z-50 shadow-lg flex flex-col sm:rounded-lg rounded-none">
+        <Card className="fixed bottom-0 right-0 left-0 sm:bottom-4 sm:right-4 sm:left-auto w-full sm:w-[24rem] h-[100dvh] sm:h-[32rem] z-50 shadow-2xl flex flex-col sm:rounded-lg rounded-none">
           <CardHeader className="p-3 flex flex-row items-center justify-between space-y-0 border-b">
-            <CardTitle className="text-md font-medium">
-              Portfolio Assistant
+            <CardTitle className="flex items-center gap-2 text-md font-medium">
+              <span className="flex h-7 w-7 items-center justify-center rounded-full bg-primary/10 text-primary">
+                <Sparkles className="h-4 w-4" />
+              </span>
+              Ask about Ayush
             </CardTitle>
             <Button
               variant="ghost"
               className="h-8 w-8 p-0 rounded-full"
               onClick={handleClose}
+              aria-label="Close the AI assistant"
             >
               <X className="h-4 w-4" />
             </Button>
@@ -190,7 +213,7 @@ export function Chatbot({ open }: { open: boolean }) {
                   }`}
                 >
                   <div
-                    className={`max-w-[80%] rounded-lg px-3 py-2 ${
+                    className={`max-w-[80%] rounded-lg px-3 py-2 text-sm leading-relaxed ${
                       message.role === "user"
                         ? "bg-primary text-primary-foreground"
                         : "bg-muted"
@@ -202,6 +225,20 @@ export function Chatbot({ open }: { open: boolean }) {
                   </div>
                 </div>
               ))}
+              {messages.length === 1 && !isLoading && (
+                <div className="flex flex-wrap gap-2">
+                  {SUGGESTED_QUESTIONS.map((suggestion) => (
+                    <button
+                      key={suggestion}
+                      type="button"
+                      onClick={() => handleSendMessage(suggestion)}
+                      className="rounded-full border px-3 py-1 text-left text-xs text-muted-foreground transition-colors hover:border-primary hover:text-primary"
+                    >
+                      {suggestion}
+                    </button>
+                  ))}
+                </div>
+              )}
               {isLoading && (
                 <div className="flex justify-start">
                   <div className="max-w-[80%] rounded-lg px-3 py-2 bg-muted">
@@ -225,7 +262,8 @@ export function Chatbot({ open }: { open: boolean }) {
               />
               <Button
                 size="icon"
-                onClick={handleSendMessage}
+                onClick={() => handleSendMessage()}
+                aria-label="Send message"
                 disabled={isLoading || !input.trim()}
               >
                 <Send className="h-4 w-4" />
