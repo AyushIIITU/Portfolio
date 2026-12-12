@@ -16,12 +16,12 @@ import Image from "next/image";
 const experiences = [
   {
     id: 1,
-    role: "AI Intern",
-    company: "Cinemachines Remote — BlinkAdz",
+    role: "AI Engineer (joined as AI Intern)",
+    company: "Cinemachines · BlinkAdz",
     logo:"https://cinemachines.com/logo.png",
     location: "Remote",
     period: "May 2025 - Present",
-    description: "Engineered AI-based advertisements and developed advanced chatbot systems with robust deployment pipelines.",
+    description: "Build AI-based advertisements, RAG and multi-agent chatbot systems, and the pipelines that deploy them.",
     achievements: [
       "Engineered AI-based advertisements using dynamic templates for optimized content delivery",
       "Developed a multi-threaded chatbot with RAG and multi-agent systems for domain-specific replies",
@@ -32,17 +32,17 @@ const experiences = [
   {
     id: 2,
     role: "Backend Lead",
-    company: "Indian Indtitue of Information and Tecnology",
+    company: "Indian Institute of Information Technology, Una",
     logo:"https://iiitu.ac.in/Indian_Institute_of_Information_Technology,_Una_logo.png",
     location: "Hybrid",
     period: "Apr 2024 - May 2025",
-    description: "Assisted in developing backend,admin panel and faculty panel, focusing on back-end development and admin panel interfaces.",
+    description: "Led backend development for the institute website, including the admin and faculty panels.",
     achievements: [
-      "Collaborated and led a team to implement a new feature that improved response time and security",
-      "Implement Image optimisation metods to reduce the load time with 500%",
-      "Apply DSA conceps for reducing and managing complex data structure"
+      "Led a team that shipped a new feature improving response time and security",
+      "Implemented image optimization that made pages load 5x faster",
+      "Applied data structures and algorithms to manage complex data efficiently"
     ],
-    skills: ["React", "TailWind","Nodejs","JavaScript", "CSS", "Git", "Agile"]
+    skills: ["React", "Tailwind CSS", "Node.js", "JavaScript", "CSS", "Git", "Agile"]
   }
 
 

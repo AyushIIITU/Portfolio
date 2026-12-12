@@ -9,76 +9,81 @@ import { ExternalLink, Github } from "lucide-react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "./ui/tabs";
 import { motion, useInView } from "framer-motion";
 
-const projects = [
-  {
-    id: 2,
-    title: "Productivity Management App (Daily-Do)",
-    description: "Daily-Do is a collaborative productivity application designed to boost focus and efficiency. It incorporates a real-time study timer, profile sharing for peer support, and a daily entry system for tracking progress. Leveraging AI with BERT and TensorFlow for enhanced analytics and user insights.",
-    image: "/dailydo.png",
-    tags: ["React js", "Tailwind CSS", "Node js", "BERT", "Python", "Tenserflow"],
-    liveUrl: "https://www.youtube.com/watch?v=MlHh5dJS2BE",
-    githubUrl: "https://github.com/AyushIIITU/Daily-Done",
-    category: ["web",],
-  },
-  {
-    id: 3,
-    title: "Virtual Card Sharing Platform (MetaCard)",
-    description: "MetaCard allows users to create and share personalized virtual cards for greetings, wishes, and engagements. Utilizing the Gemini API for creative content generation, this platform makes digital card creation and sharing seamless across various platforms.",
-    image: "/metacard.png",
-    tags: ["JavaScript", "Gemini API", "Tailwind CSS", "React js", "Node js"],
-    liveUrl: "https://metacard.me",
-    githubUrl: "https://github.com/AyushIIITU/Meta-Cards",
-    category: ["web",],
-  },
-  {
-    id: 4,
-    title: "Automated Road Damage Detection Mobile App (RoadSense)",
-    description: "RoadSense is a mobile application developed to automate road damage detection and reporting. Using React Native and Expo, coupled with YOLO-based image processing and WebSocket integration, it provides real-time tracking, reporting, and alerts for road maintenance.",
-    image: "/roadDamage.png",
-    tags: ["React Native", "Expo", "Python", "Yolo", "Web-Socket","MongoDB"],
-    liveUrl: "https://drive.google.com/file/d/1JuoTKgZAW7sPpliZe74aSjkN_ZpjibFX/view?resourcekey",
-    githubUrl: "https://github.com/AyushIIITU/RoadSafty",
-    category: ["mobile","ai"],
-  },
+const projects: Project[] = [
   {
     id: 7,
-    title: "AI-Powered Coustom Chatbot (Portfolio Chatbot)",
-    description: "This project is a custom chatbot integrated into my portfolio website, designed to assist users in navigating the site and answering queries. It utilizes the OpenAI API for natural language processing and LangChain for efficient data handling. The chatbot is built with Node.js and employs FAISS for fast similarity search, ensuring quick and relevant responses.",
+    title: "AI Portfolio Chatbot (RAG)",
+    description: "A retrieval-augmented chatbot built into this site that answers questions about my work. It embeds the portfolio's content with HuggingFace sentence-transformers, searches it with FAISS through LangChain, and generates answers with Perplexity's Sonar model from a Next.js API route.",
     image: "/coustomChatbot.png",
-    tags: ["Node.js", "OpenAI API","LangChain", "LangGraph","FAISS"],
-    liveUrl: "https://portfolio-ayushiiitus-projects.vercel.app/?open=true",  
-    githubUrl:"https://github.com/AyushIIITU/Portfolio-ChatBot",
-    category: ["web","ai"],
+    tags: ["LangChain", "RAG", "FAISS", "HuggingFace", "Perplexity API", "Next.js"],
+    liveUrl: "https://portfolio-ayushiiitus-projects.vercel.app/?open=true",
+    liveLabel: "Try It",
+    githubUrl: "https://github.com/AyushIIITU/Portfolio-ChatBot",
+    category: ["web", "ai"],
   },
   {
     id: 5,
-    title: "AI Content Generation & MCQ Platform (GeinAi)",
-    description: "GeinAi is an AI-powered application that extracts and generates content from YouTube videos and PDFs. It goes further by creating multiple-choice questions based on the provided content, enhancing learning and content engagement. Powered by Python, Ollama, LangChain, and a Flutter frontend.",
+    title: "AI Study Notes & MCQ Generator (GeinAi)",
+    description: "GeinAi turns YouTube videos and PDFs into study notes and multiple-choice questions. It extracts the content, indexes it for retrieval and generates questions with a local LLM. Built with Python, LangChain and Ollama, with a Flutter app on top.",
     image: "/chatbot.webp",
-    tags: ["Python", "Ollama", "LangChain", "Flutter","SQLlite"],
+    tags: ["Python", "LangChain", "Ollama", "FAISS", "Flutter", "SQLite"],
     liveUrl: "https://documenter.getpostman.com/view/32615809/2sAYXEDJ1e",
+    liveLabel: "API Docs",
     githubUrl: "https://github.com/AyushIIITU/IIITU-Hackathon-Backend",
-    category: ["ai","mobile"],
+    category: ["ai", "mobile"],
+  },
+  {
+    id: 4,
+    title: "Road Damage Detection App (RoadSense)",
+    description: "RoadSense spots road damage from photos and reports it in real time. A YOLO model detects potholes and cracks, and a React Native app with WebSocket updates handles tracking, reports and alerts for road maintenance. Finalist at the UYIR Road Safety Hackathon.",
+    image: "/roadDamage.png",
+    tags: ["YOLO", "Python", "React Native", "Expo", "WebSockets", "MongoDB"],
+    liveUrl: "https://drive.google.com/file/d/1JuoTKgZAW7sPpliZe74aSjkN_ZpjibFX/view?resourcekey",
+    liveLabel: "Watch Demo",
+    githubUrl: "https://github.com/AyushIIITU/RoadSafty",
+    category: ["mobile", "ai"],
+  },
+  {
+    id: 3,
+    title: "AI Greeting Card Platform (MetaCard)",
+    description: "MetaCard lets people create and share personalized virtual cards for greetings, wishes and events. The Gemini API writes the card messages, and each card can be shared across platforms with a link.",
+    image: "/metacard.png",
+    tags: ["React", "Node.js", "Gemini API", "Tailwind CSS", "JavaScript"],
+    liveUrl: "https://metacard.me",
+    githubUrl: "https://github.com/AyushIIITU/Meta-Cards",
+    category: ["web", "ai"],
+  },
+  {
+    id: 2,
+    title: "Productivity App with ML Insights (Daily-Do)",
+    description: "Daily-Do is a collaborative productivity app with a real-time study timer, profile sharing for peer support and daily progress entries. BERT and TensorFlow models power its analytics and insights.",
+    image: "/dailydo.png",
+    tags: ["React", "Node.js", "Python", "BERT", "TensorFlow", "Tailwind CSS"],
+    liveUrl: "https://www.youtube.com/watch?v=MlHh5dJS2BE",
+    liveLabel: "Watch Demo",
+    githubUrl: "https://github.com/AyushIIITU/Daily-Done",
+    category: ["web", "ai"],
   },
   {
     id: 1,
     title: "Campus Management System",
-    description: "A comprehensive campus management platform streamlining administrative tasks and enhancing student experience. Features include compliant and application management, laundry service tracking, bus booking, and task assignment, all integrated into a user-friendly interface.",
+    description: "A campus management platform for IIIT Una that handles complaints and applications, laundry tracking, bus booking and task assignment in one place.",
     image: "/IIIT-UNA.png",
-    tags: ["React js", "Node js", "Bootstrap","MongoDB"],
+    tags: ["React", "Node.js", "MongoDB", "Bootstrap"],
     liveUrl: "https://www.youtube.com/watch?v=ZEZ7gy2EYAk",
+    liveLabel: "Watch Demo",
     githubUrl: "https://github.com/AyushIIITU/Campus-Management-System",
-    category: ["web",],
+    category: ["web"],
   },
   {
     id: 6,
     title: "Accessible E-Commerce Website (BlindKart)",
-    description: "BlindKart is an e-commerce platform designed with accessibility in mind for visually impaired users. It features an interactive interface with auditory feedback for keyboard interactions and guided navigation, ensuring a seamless shopping experience. Built with Javascript, Node.js,CSS,HTML and MySQL.",
+    description: "BlindKart is an e-commerce site designed for visually impaired shoppers, with audio feedback for keyboard actions and guided navigation. Built with JavaScript, Node.js and MySQL.",
     image: "/blindkart.png",
-    tags: [ "Javascript", "Node.js","CSS","HTML", "MySQL"],
+    tags: ["JavaScript", "Node.js", "MySQL", "HTML", "CSS"],
     liveUrl: "http://blind-kart2.s3-website.ap-south-1.amazonaws.com/",
     githubUrl: "https://github.com/AyushIIITU/BlindKart-Project",
-    category: ["web",],
+    category: ["web"],
   },
 ];
 
@@ -124,7 +129,7 @@ export function ProjectsSection() {
           className="mb-12 text-center"
         >
           <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">My Projects</h2>
-          <p className="mt-4 text-muted-foreground">A showcase of my recent work and side projects</p>
+          <p className="mt-4 text-muted-foreground">AI products, computer vision apps and the full-stack work behind them</p>
         </motion.div>
         
         <motion.div
@@ -225,14 +230,16 @@ export function ProjectsSection() {
 }
 
 interface Project {
-          id: number;
-          title: string;
-          description: string;
-          image: string;
-          tags: string[];
-          githubUrl: string;
-          liveUrl?: string;
-        }
+  id: number;
+  title: string;
+  description: string;
+  image: string;
+  tags: string[];
+  githubUrl: string;
+  liveUrl?: string;
+  liveLabel?: string;
+  category: string[];
+}
 function ProjectCard({ project }: { project: Project }) {
   const cardRef = useRef(null);
   const isInView = useInView(cardRef, { once: true, amount: 0.2 });
@@ -278,7 +285,7 @@ function ProjectCard({ project }: { project: Project }) {
           </Button>
          {project?.liveUrl && <Button size="sm" asChild>
             <a href={project.liveUrl} target="_blank" rel="noopener noreferrer">
-              <ExternalLink className="mr-2 h-4 w-4" /> Live Demo
+              <ExternalLink className="mr-2 h-4 w-4" /> {project.liveLabel ?? "Live Demo"}
             </a>
           </Button>}
         </CardFooter>

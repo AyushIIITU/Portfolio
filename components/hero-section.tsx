@@ -30,7 +30,7 @@ export function HeroSection() {
             transition={{ duration: 0.5, delay: 0.5 }}
             className="text-2xl font-semibold text-muted-foreground sm:text-3xl"
           >
-            College Student
+            AI Engineer
           </motion.h2>
           <motion.p 
             initial={{ opacity: 0 }}
@@ -38,7 +38,7 @@ export function HeroSection() {
             transition={{ duration: 0.5, delay: 0.7 }}
             className="max-w-[42rem] leading-normal text-muted-foreground sm:text-xl sm:leading-8"
           >
-            I&apos;m a dedicated and ambitious college student, passionate about learning and growing in my field.
+            I build LLM-powered products: multi-agent systems, RAG pipelines and AI tools. Currently at Cinemachines, working on AI orchestration and AI-based ads.
           </motion.p>
           <motion.div 
             initial={{ opacity: 0, y: 20 }}
@@ -89,7 +89,7 @@ export function HeroSection() {
         >
           <Image
             src="https://iiitu.ac.in/DevTeam/AYUSH%20KUMAR.jpg"
-            alt="College Student Portrait"
+            alt="Portrait of Ayush"
             fill
             className="object-cover"
             priority

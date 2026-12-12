@@ -44,13 +44,13 @@ export function AboutSection() {
           >
             <h3 className="text-xl sm:text-2xl font-semibold">My Journey</h3>
             <p className="text-muted-foreground text-base sm:text-[1.05rem]">
-              As a college student passionate about technology, I&apos;ve immersed myself in the world of web development and artificial intelligence. My journey began with the MERN stack, where I honed my skills in building dynamic and responsive web applications.
+              I&apos;m an AI engineer at Cinemachines, where I work on AI orchestration, AI-based ads and chatbot systems built on RAG and multi-agent architectures, along with the pipelines that deploy them.
             </p>
             <p className="text-muted-foreground text-base sm:text-[1.05rem]">
-              In addition to web development, I have a strong interest in Python and Go, which I use for backend development and data analysis. My exploration into AI has led me to work with TensorFlow and Generative AI, where I enjoy creating innovative solutions and exploring the potential of machine learning.
+              I started out building web apps with the MERN stack and moved into Python and generative AI. Today I mostly work with LangChain, LangGraph, FastAPI and vector search, and I&apos;ve also built computer vision apps with YOLO and TensorFlow.
             </p>
             <p className="text-muted-foreground text-base sm:text-[1.05rem]">
-              Outside of academics, I enjoy participating in hackathons, contributing to innovative projects, and staying updated with the latest tech trends. In my free time, I love playing chess, exploring new music, and reading books.
+              Outside work, I enjoy hackathons and side projects. In my free time, I love playing chess, exploring new music and reading books.
             </p>
             <motion.div
               initial={{ opacity: 0, y: 20 }}

@@ -13,8 +13,14 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: 'Developer Portfolio',
-  description: 'Professional developer portfolio showcasing projects and skills',
+  title: 'Ayush · AI Engineer',
+  description: 'Ayush is an AI engineer building LLM agents, RAG pipelines and computer vision apps. Projects, experience and contact.',
+  openGraph: {
+    title: 'Ayush · AI Engineer',
+    description: 'AI engineer building LLM agents, RAG pipelines and computer vision apps.',
+    url: 'https://portfolio-ayushiiitus-projects.vercel.app',
+    type: 'website',
+  },
   viewport: {
     width: 'device-width',
     initialScale: 1,
